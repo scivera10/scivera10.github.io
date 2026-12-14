@@ -1,0 +1,240 @@
+[
+  {
+    "objectID": "research.html",
+    "href": "research.html",
+    "title": "Research",
+    "section": "",
+    "text": "My research interests lie at the intersection of biology, computer science and data science.\nI am interested in applying computational approaches to understand biological systems, analyse complex omics datasets and develop reproducible bioinformatics workflows.\nMy previous research experience has focused on plant genomics, but I am interested in exploring computational biology across different organisms and biological disciplines."
+  },
+  {
+    "objectID": "research.html#research-overview",
+    "href": "research.html#research-overview",
+    "title": "Research",
+    "section": "",
+    "text": "My research interests lie at the intersection of biology, computer science and data science.\nI am interested in applying computational approaches to understand biological systems, analyse complex omics datasets and develop reproducible bioinformatics workflows.\nMy previous research experience has focused on plant genomics, but I am interested in exploring computational biology across different organisms and biological disciplines."
+  },
+  {
+    "objectID": "research.html#research-interests",
+    "href": "research.html#research-interests",
+    "title": "Research",
+    "section": "Research interests",
+    "text": "Research interests\n\nComputational biology and bioinformatics\n\nComputational analysis of biological systems.\nDevelopment of bioinformatics methodologies.\nBiological sequence analysis.\nIntegration of biological and computational approaches.\n\n\n\nGenomics and omics data analysis\n\nGenome assembly and annotation.\nComparative genomics.\nStructural variation.\nTransposable elements.\nTranscriptomics and gene expression analysis.\nMulti-omics data integration.\n\n\n\nBiological data science\n\nStatistical analysis of biological data.\nExploratory data analysis.\nScientific data visualisation.\nMachine learning applications in biology.\n\n\n\nReproducible research\n\nAutomated bioinformatics workflows.\nWorkflow management systems.\nComputational reproducibility.\nSoftware environment management.\nScientific documentation.\nOpen science and FAIR data principles."
+  },
+  {
+    "objectID": "research.html#previous-research-experience",
+    "href": "research.html#previous-research-experience",
+    "title": "Research",
+    "section": "Previous research experience",
+    "text": "Previous research experience\n\nComparative genomics and genome annotation\nDuring my research internship at the AGR-114 Research Group at the University of Córdoba, I worked on comparative genomics, transposable element annotation and the development of automated analytical workflows.\n\n\nGenome assembly and workflow development\nMy Master’s thesis focused on the design and implementation of a reproducible Snakemake workflow for genome assembly using PacBio HiFi and Hi-C sequencing technologies.\n\n\nMolecular biology and genetics\nMy laboratory experience includes DNA extraction, PCR and gel electrophoresis, complementing my computational background with experimental approaches."
+  },
+  {
+    "objectID": "research.html#future-research-directions",
+    "href": "research.html#future-research-directions",
+    "title": "Research",
+    "section": "Future research directions",
+    "text": "Future research directions\nI am interested in exploring new research opportunities in bioinformatics, computational biology and biological data science, particularly within collaborative and multidisciplinary research environments.\nI am open to PhD and research opportunities across different areas of life sciences."
+  },
+  {
+    "objectID": "projects.html",
+    "href": "projects.html",
+    "title": "Projects",
+    "section": "",
+    "text": "A collection of bioinformatics projects, computational analyses and reproducible research workflows.\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Title\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n\nReproducible Genome Assembly Workflow\n\n\n\nGenomics\n\nSnakemake\n\nWorkflow Development\n\nReproducible Research\n\n\n\nDevelopment of a Snakemake workflow for genome assembly using PacBio HiFi and Hi-C sequencing data.\n\n\n\n\n\n\n\n\n\nTransposable Element Annotation and Comparative Genomics\n\n\n\nGenomics\n\nTransposable Elements\n\nComparative Genomics\n\nR\n\n\n\nComputational analysis of repetitive elements and comparative genomics in plant genomes.\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "projects/genome-assembly/index.html",
+    "href": "projects/genome-assembly/index.html",
+    "title": "Reproducible Genome Assembly Workflow",
+    "section": "",
+    "text": "This project was developed as part of my Master’s thesis in Bioinformatics at Universidad Internacional de Valencia (VIU).\nThe main objective was to design and implement a reproducible bioinformatics workflow for plant genome assembly using PacBio HiFi and Hi-C sequencing data."
+  },
+  {
+    "objectID": "projects/genome-assembly/index.html#overview",
+    "href": "projects/genome-assembly/index.html#overview",
+    "title": "Reproducible Genome Assembly Workflow",
+    "section": "",
+    "text": "This project was developed as part of my Master’s thesis in Bioinformatics at Universidad Internacional de Valencia (VIU).\nThe main objective was to design and implement a reproducible bioinformatics workflow for plant genome assembly using PacBio HiFi and Hi-C sequencing data."
+  },
+  {
+    "objectID": "projects/genome-assembly/index.html#objectives",
+    "href": "projects/genome-assembly/index.html#objectives",
+    "title": "Reproducible Genome Assembly Workflow",
+    "section": "Objectives",
+    "text": "Objectives\n\nAutomate genome assembly procedures.\nIntegrate long-read and Hi-C sequencing data.\nIncorporate repetitive-element annotation.\nManage software dependencies using Conda.\nImprove computational reproducibility."
+  },
+  {
+    "objectID": "projects/genome-assembly/index.html#technologies",
+    "href": "projects/genome-assembly/index.html#technologies",
+    "title": "Reproducible Genome Assembly Workflow",
+    "section": "Technologies",
+    "text": "Technologies\n\nSnakemake\nConda\nLinux\nPacBio HiFi\nHi-C"
+  },
+  {
+    "objectID": "projects/genome-assembly/index.html#methodology",
+    "href": "projects/genome-assembly/index.html#methodology",
+    "title": "Reproducible Genome Assembly Workflow",
+    "section": "Methodology",
+    "text": "Methodology\nThe workflow integrates genome assembly and repetitive element annotation within a reproducible computational framework."
+  },
+  {
+    "objectID": "projects/genome-assembly/index.html#results",
+    "href": "projects/genome-assembly/index.html#results",
+    "title": "Reproducible Genome Assembly Workflow",
+    "section": "Results",
+    "text": "Results\nFurther methodological details, workflow diagrams and results will be added when available for public sharing."
+  },
+  {
+    "objectID": "cv.html",
+    "href": "cv.html",
+    "title": "Sergio Civera Arroyo",
+    "section": "",
+    "text": "Download CV (PDF)"
+  },
+  {
+    "objectID": "cv.html#professional-profile",
+    "href": "cv.html#professional-profile",
+    "title": "Sergio Civera Arroyo",
+    "section": "Professional profile",
+    "text": "Professional profile\nBiologist with an MSc in Bioinformatics and experience in computational genomics, genome annotation and biological data analysis.\nMy background combines computational and experimental approaches, with particular experience in developing reproducible bioinformatics workflows using Snakemake, Python, R and Conda.\nMy professional interests include computational biology, omics data analysis, biological data science, workflow development and reproducible research."
+  },
+  {
+    "objectID": "cv.html#education",
+    "href": "cv.html#education",
+    "title": "Sergio Civera Arroyo",
+    "section": "Education",
+    "text": "Education\n\nMSc in Bioinformatics\nUniversidad Internacional de Valencia (VIU)\nOctober 2025 – October 2026\nMaster’s thesis\nDesign and implementation of a reproducible Snakemake workflow for plant genome assembly using PacBio HiFi and Hi-C sequencing data, integrating repetitive-element annotation and Conda-based software environments.\n\n\nBSc in Biology\nUniversidad de Córdoba (UCO)\nSeptember 2021 – June 2025\nBachelor’s thesis\nInvestigation of the probiotic potential of Debaryomyces hansenii strains."
+  },
+  {
+    "objectID": "cv.html#research-and-laboratory-experience",
+    "href": "cv.html#research-and-laboratory-experience",
+    "title": "Sergio Civera Arroyo",
+    "section": "Research and laboratory experience",
+    "text": "Research and laboratory experience\n\nBioinformatics Research Intern\nAGR-114 Research Group | Universidad de Córdoba\nMarch 2026 – July 2026\n\nComparative genomics and transposable element analysis.\nGenome annotation using EDTA, panEDTA and RepeatModeler.\nDevelopment of automated bioinformatics workflows.\nData processing, visualisation and reporting using R Markdown.\nPhylogenetic analysis and protein structure prediction using AlphaFold.\nContribution to drought-related research in Castanea sativa.\n\n\n\nMolecular Genetics Intern\nAnimal Breeding Consulting S.L.\nApril 2025 – May 2025\n\nDNA extraction.\nPolymerase chain reaction (PCR).\nGel electrophoresis.\nGenetic data handling."
+  },
+  {
+    "objectID": "cv.html#scientific-activity",
+    "href": "cv.html#scientific-activity",
+    "title": "Sergio Civera Arroyo",
+    "section": "Scientific activity",
+    "text": "Scientific activity\nCo-author of two research manuscripts currently in preparation on plant genomics and genetic improvement."
+  },
+  {
+    "objectID": "cv.html#conferences",
+    "href": "cv.html#conferences",
+    "title": "Sergio Civera Arroyo",
+    "section": "Conferences",
+    "text": "Conferences\n\nJornadas Andaluzas de Bioinformática 2026\nParticipant and Organizing Volunteer\n\nCo-author of an oral scientific communication on genomic architecture and structural variation associated with drought tolerance in Castanea sativa.\nContribution to conference organisation, logistics and coordination."
+  },
+  {
+    "objectID": "cv.html#technical-skills",
+    "href": "cv.html#technical-skills",
+    "title": "Sergio Civera Arroyo",
+    "section": "Technical skills",
+    "text": "Technical skills\n\nProgramming and scripting\n\nPython\nR\nBash\nLinux\n\n\n\nBioinformatics and omics data analysis\n\nNext-generation sequencing (NGS)\nSequencing quality control\nGenome assembly and annotation\nComparative genomics\nSequence alignment\nTransposable element analysis\nK-mer analysis\nRNA-seq\nDifferential gene expression analysis\nPhylogenetic analysis\n\n\n\nBioinformatics software\n\nEDTA and panEDTA\nRepeatModeler\nFastQC\nBWA and Bowtie2\nSAMtools\nSPAdes\nAlphaFold\nKMC\nGenomeScope 2.0\n\n\n\nWorkflow development and reproducibility\n\nSnakemake\nConda\nGit and GitHub\nR Markdown\n\n\n\nMolecular biology\n\nDNA extraction\nPCR\nGel electrophoresis"
+  },
+  {
+    "objectID": "cv.html#languages",
+    "href": "cv.html#languages",
+    "title": "Sergio Civera Arroyo",
+    "section": "Languages",
+    "text": "Languages\n\nSpanish\nEnglish — B1 (currently preparing for B2)"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Sergio Civera Arroyo",
+    "section": "",
+    "text": "I am a biologist with an MSc in Bioinformatics, interested in computational biology, omics data analysis and reproducible research."
+  },
+  {
+    "objectID": "index.html#about-me",
+    "href": "index.html#about-me",
+    "title": "Sergio Civera Arroyo",
+    "section": "",
+    "text": "I am a biologist with an MSc in Bioinformatics, interested in computational biology, omics data analysis and reproducible research."
+  },
+  {
+    "objectID": "index.html#research-interests",
+    "href": "index.html#research-interests",
+    "title": "Sergio Civera Arroyo",
+    "section": "Research interests",
+    "text": "Research interests\n\nBioinformatics and computational biology\nComputational genomics\nOmics data analysis\nBiological data science\nReproducible workflows\nOpen science"
+  },
+  {
+    "objectID": "projects/transposable-elements/index.html",
+    "href": "projects/transposable-elements/index.html",
+    "title": "Transposable Element Annotation and Comparative Genomics",
+    "section": "",
+    "text": "This project is based on my research experience at the AGR-114 Research Group at the University of Córdoba.\nThe research involved computational analysis of transposable elements, genome annotation and comparative genomics."
+  },
+  {
+    "objectID": "projects/transposable-elements/index.html#overview",
+    "href": "projects/transposable-elements/index.html#overview",
+    "title": "Transposable Element Annotation and Comparative Genomics",
+    "section": "",
+    "text": "This project is based on my research experience at the AGR-114 Research Group at the University of Córdoba.\nThe research involved computational analysis of transposable elements, genome annotation and comparative genomics."
+  },
+  {
+    "objectID": "projects/transposable-elements/index.html#objectives",
+    "href": "projects/transposable-elements/index.html#objectives",
+    "title": "Transposable Element Annotation and Comparative Genomics",
+    "section": "Objectives",
+    "text": "Objectives\n\nAnnotate repetitive elements in genomic sequences.\nAnalyse transposable element composition.\nPerform comparative genomic analyses.\nAutomate data processing and visualisation."
+  },
+  {
+    "objectID": "projects/transposable-elements/index.html#technologies",
+    "href": "projects/transposable-elements/index.html#technologies",
+    "title": "Transposable Element Annotation and Comparative Genomics",
+    "section": "Technologies",
+    "text": "Technologies\n\nEDTA\npanEDTA\nRepeatModeler\nR\nR Markdown\nLinux"
+  },
+  {
+    "objectID": "projects/transposable-elements/index.html#computational-approaches",
+    "href": "projects/transposable-elements/index.html#computational-approaches",
+    "title": "Transposable Element Annotation and Comparative Genomics",
+    "section": "Computational approaches",
+    "text": "Computational approaches\nThe research combined genome annotation tools with automated data processing, comparative analyses and scientific reporting."
+  },
+  {
+    "objectID": "projects/transposable-elements/index.html#results",
+    "href": "projects/transposable-elements/index.html#results",
+    "title": "Transposable Element Annotation and Comparative Genomics",
+    "section": "Results",
+    "text": "Results\nResearch results will be included when they are available for public dissemination."
+  },
+  {
+    "objectID": "publications.html",
+    "href": "publications.html",
+    "title": "Publications",
+    "section": "",
+    "text": "This section will be updated as peer-reviewed publications become available."
+  },
+  {
+    "objectID": "publications.html#peer-reviewed-publications",
+    "href": "publications.html#peer-reviewed-publications",
+    "title": "Publications",
+    "section": "",
+    "text": "This section will be updated as peer-reviewed publications become available."
+  },
+  {
+    "objectID": "publications.html#preprints",
+    "href": "publications.html#preprints",
+    "title": "Publications",
+    "section": "Preprints",
+    "text": "Preprints\nThis section will include publicly available preprints."
+  },
+  {
+    "objectID": "publications.html#manuscripts-in-preparation",
+    "href": "publications.html#manuscripts-in-preparation",
+    "title": "Publications",
+    "section": "Manuscripts in preparation",
+    "text": "Manuscripts in preparation\nCo-author of two research manuscripts currently in preparation in the fields of plant genomics and genetic improvement."
+  },
+  {
+    "objectID": "publications.html#conference-contributions",
+    "href": "publications.html#conference-contributions",
+    "title": "Publications",
+    "section": "Conference contributions",
+    "text": "Conference contributions\n\nJornadas Andaluzas de Bioinformática 2026\nOral scientific communication — Co-author\nResearch on genomic architecture and structural variation associated with drought tolerance in Castanea sativa.\n\n\nConference organisation\nOrganising volunteer at the Jornadas Andaluzas de Bioinformática 2026, contributing to event logistics and coordination."
+  }
+]
