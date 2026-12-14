@@ -1,10 +1,15 @@
 
+
 ---
 title: "Sergio Civera Arroyo"
-subtitle: "Bioinformatics | Computational Biology | Data Science | Open Science"
+subtitle: "Bioinformatics · Computational Biology · Data Science"
 
 about:
   template: trestles
+  image: images/profile.jpg
+  image-shape: round
+  image-width: 13em
+
   links:
     - icon: github
       text: GitHub
@@ -28,6 +33,7 @@ about:
 
 toc: false
 ---
+
 
 
 
