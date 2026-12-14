@@ -1,47 +1,254 @@
 
 ---
-title: "Transposable Element Annotation and Comparative Genomics"
-description: "Computational analysis of repetitive elements and comparative genomics in plant genomes."
+title: "Transposable Element Annotation and Analysis"
+subtitle: "Computational Genomics Research Project"
+description: "A bioinformatics pipeline for transposable element annotation, comparative analysis and genomic visualisation using EDTA, Bash and R."
+author: "Sergio Civera Arroyo"
 categories:
-  - Genomics
+  - Bioinformatics
+  - Computational Genomics
   - Transposable Elements
-  - Comparative Genomics
   - R
+  - Bash
+  - Data Visualisation
 toc: true
+toc-title: "Contents"
+toc-location: right
 ---
+
+[<i class="bi bi-github"></i> Source code on GitHub](https://github.com/scivera10/EDTA-analysis){.btn .btn-primary}
 
 ## Overview
 
-This project is based on my research experience at the
-AGR-114 Research Group at the University of Córdoba.
+This project focuses on the annotation and computational
+analysis of transposable elements (TEs) in plant genomes.
 
-The research involved computational analysis of
-transposable elements, genome annotation and comparative
-genomics.
+The workflow combines Bash scripting, EDTA and R Markdown
+to automate transposable element annotation and facilitate
+the subsequent analysis of repeat composition, genomic
+distribution and evolutionary dynamics.
+
+The pipeline was developed for the analysis of genomes
+from the genus *Castanea* during my research experience
+at the University of Córdoba.
+
+## Scientific background
+
+Transposable elements are repetitive DNA sequences
+that contribute to genome organisation, evolution,
+structural variation and genetic diversity.
+
+Their identification and characterisation are important
+for understanding genome architecture and evolutionary
+processes.
+
+This project integrates genome annotation and statistical
+analysis within a structured computational workflow.
 
 ## Objectives
 
-- Annotate repetitive elements in genomic sequences.
-- Analyse transposable element composition.
-- Perform comparative genomic analyses.
-- Automate data processing and visualisation.
+- Automate transposable element annotation.
+- Process genome assemblies at chromosome level.
+- Integrate chromosome-specific annotations.
+- Characterise transposable element composition.
+- Investigate chromosomal distribution patterns.
+- Estimate LTR retrotransposon insertion ages.
+- Analyse relationships between repetitive elements
+  and gene distribution.
+- Generate reproducible scientific reports.
+
+## Workflow architecture
+
+The workflow consists of four main computational stages.
+
+```{mermaid}
+%%| fig-cap: "Overview of the transposable element annotation and analysis workflow."
+
+flowchart TD
+
+    A["Genome FASTA"]
+    A --> B["Chromosome splitting"]
+    B --> C["EDTA annotation"]
+    C --> D["Chromosome-specific GFF3 files"]
+    D --> E["Genome-wide annotation"]
+    E --> F["R Markdown analysis"]
+
+    G["Gene annotation GFF"] --> F
+    A --> F
+
+    F --> H["TE composition"]
+    F --> I["Chromosomal distribution"]
+    F --> J["LTR insertion age"]
+    F --> K["Gene proximity analysis"]
+    F --> L["TE and gene density"]
+
+    H --> M["Scientific figures and report"]
+    I --> M
+    J --> M
+    K --> M
+    L --> M
+```
+
+### 1. Genome preprocessing
+
+The genome assembly is divided into individual
+chromosome FASTA files using a Bash script.
+
+This stage prepares the input data for chromosome-level
+transposable element annotation.
+
+**Script:** `split_fasta.sh`
+
+### 2. Transposable element annotation
+
+EDTA v2.3 is executed sequentially across individual
+chromosomes.
+
+The workflow automates chromosome detection, annotation
+execution and log generation.
+
+**Script:** `run_EDTA.sh`
+
+**Tool:** Extensive de novo TE Annotator (EDTA).
+
+### 3. Annotation integration
+
+Individual chromosome GFF3 annotations are merged into
+a single genome-wide annotation file.
+
+The integration script renumbers feature identifiers
+and parent attributes and includes a duplicate-ID check.
+
+**Script:** `unify_TEanno_gff.sh`
+
+### 4. Statistical analysis and visualisation
+
+The integrated annotation is analysed through a
+structured R Markdown document.
+
+**Document:** `Analisis_EDTA_v4.Rmd`
+
+The analysis combines genomic data processing,
+statistical methods and scientific visualisation.
+
+## Computational analyses
+
+### Transposable element composition
+
+- Genome-wide repeat composition.
+- Classification of transposable elements.
+- Repeat masking statistics.
+- Relative abundance of TE families.
+
+### LTR retrotransposon analysis
+
+- Gypsy and Copia retrotransposons.
+- Unclassified LTR retrotransposons.
+- Chromosomal distribution.
+- Insertion age estimation.
+- Element size distribution.
+- Distance to annotated genes.
+
+### DNA transposon analysis
+
+- Terminal inverted repeat (TIR) families.
+- Chromosomal distribution.
+- Comparison of MITEs and autonomous elements.
+
+### Genome-wide distribution
+
+- Transposable element density.
+- Gene density.
+- Sliding-window analysis.
+- Chromosomal distribution patterns.
+- Spearman correlation analysis.
 
 ## Technologies
 
-- EDTA
-- panEDTA
-- RepeatModeler
-- R
-- R Markdown
-- Linux
+| Technology | Application |
+|---|---|
+| EDTA v2.3 | Transposable element annotation |
+| Bash | Workflow automation |
+| AWK | Text processing |
+| R | Statistical analysis |
+| R Markdown | Reproducible reporting |
+| Linux | Computational environment |
+| Git | Version control |
+| GitHub | Source code distribution |
 
-## Computational approaches
+## R packages
 
-The research combined genome annotation tools with
-automated data processing, comparative analyses and
-scientific reporting.
+The analytical workflow integrates several R and
+Bioconductor packages.
 
-## Results
+| Package | Application |
+|---|---|
+| data.table | Efficient data processing |
+| dplyr | Data manipulation |
+| tidyr | Data transformation |
+| ggplot2 | Scientific visualisation |
+| GenomicRanges | Genomic interval analysis |
+| Biostrings | Biological sequence processing |
+| rtracklayer | Genomic annotation processing |
+| karyoploteR | Chromosome visualisation |
+| patchwork | Figure composition |
+| DT | Interactive tables |
 
-Research results will be included when they are
-available for public dissemination.
+## Repository structure
+
+```text
+EDTA-analysis/
+├── README.md
+├── split_fasta.sh
+├── run_EDTA.sh
+├── unify_TEanno_gff.sh
+└── Analisis_EDTA_v4.Rmd
+```
+
+## Computational reproducibility
+
+The project incorporates reproducible research
+principles through:
+
+- Script-based data processing.
+- Automated annotation procedures.
+- Structured computational analyses.
+- Documented software dependencies.
+- R Markdown reporting.
+- Reusable visualisation code.
+- Version-controlled source code.
+
+The analytical workflow can be adapted to other
+chromosome-level genome assemblies by updating
+input paths and chromosome filtering parameters.
+
+## Technical skills
+
+This project demonstrates experience in:
+
+- Computational genomics.
+- Transposable element annotation.
+- Genome architecture analysis.
+- Genomic interval manipulation.
+- Statistical analysis with R.
+- Bash scripting.
+- Scientific data visualisation.
+- Biological data interpretation.
+- Reproducible research.
+- Scientific software documentation.
+
+## Project availability
+
+The source code, analytical scripts and workflow
+documentation are publicly available on GitHub.
+
+This portfolio presents the computational methodology
+without reproducing unpublished scientific results.
+
+---
+
+[<i class="bi bi-github"></i> View GitHub repository](https://github.com/scivera10/EDTA-analysis){.btn .btn-primary}
+
+[<i class="bi bi-book"></i> Read documentation](https://github.com/scivera10/EDTA-analysis#readme){.btn .btn-outline-primary}
+
+[<i class="bi bi-arrow-left"></i> Back to projects](../../projects.qmd){.btn .btn-outline-secondary}

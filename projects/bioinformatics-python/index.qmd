@@ -1,0 +1,297 @@
+
+---
+title: "Bioinformatics Tools in Python"
+subtitle: "Scientific Software Development"
+description: "A modular collection of Python tools for biological sequence analysis, NCBI sequence retrieval, BLAST automation and sequence quality assessment."
+author: "Sergio Civera Arroyo"
+categories:
+  - Bioinformatics
+  - Python
+  - Biopython
+  - Software Development
+  - Sequence Analysis
+  - Automated Testing
+toc: true
+toc-title: "Contents"
+toc-location: right
+---
+
+[<i class="bi bi-github"></i> Source code on GitHub](https://github.com/scivera10/bioinformatics-tools-python){.btn .btn-primary}
+
+## Overview
+
+Bioinformatics Tools in Python is a collection of
+modular and reusable Python utilities designed to
+support common computational biology tasks.
+
+The project focuses on biological sequence analysis,
+sequence retrieval, quality assessment and automation
+of bioinformatics tools.
+
+Development emphasises code readability, modularity,
+documentation and automated testing.
+
+## Objectives
+
+- Develop reusable bioinformatics utilities.
+- Automate biological sequence analysis.
+- Integrate Python with established bioinformatics tools.
+- Retrieve biological data from public databases.
+- Implement sequence quality assessment functions.
+- Apply software testing principles.
+- Improve scientific software documentation.
+
+## Project architecture
+
+The repository is organised into independent modules
+addressing different bioinformatics applications.
+
+
+```{mermaid}
+%%| fig-width: 9
+%%| fig-align: center
+%%| fig-cap: "Modular architecture of the Python bioinformatics toolkit."
+
+flowchart LR
+
+    A["Bioinformatics Tools<br/>in Python"]
+
+    A --> B["BLAST Tools"]
+    A --> C["GC Analysis"]
+    A --> D["Sequence Download"]
+    A --> E["Sequence Quality"]
+
+    B --> B1["Database creation<br/>BLASTn<br/>BLASTp"]
+
+    C --> C1["Global GC content<br/>Window-based analysis"]
+
+    D --> D1["NCBI Entrez<br/>FASTA retrieval"]
+
+    E --> E1["Ambiguous bases<br/>Invalid characters<br/>Quality summary"]
+
+    C1 --> F["Unit testing"]
+    D1 --> F
+    E1 --> F
+
+    classDef main fill:#252b36,color:#ffffff,stroke:#252b36
+    classDef module fill:#0f766e,color:#ffffff,stroke:#0f766e
+    classDef feature fill:#f1f5f9,color:#334155,stroke:#94a3b8
+    classDef testing fill:#dbeafe,color:#1e40af,stroke:#2563eb
+
+    class A main
+    class B,C,D,E module
+    class B1,C1,D1,E1 feature
+    class F testing
+```
+
+
+## Available modules
+
+### 1. BLAST Tools
+
+Utilities for automating local sequence similarity
+searches using NCBI BLAST+.
+
+The module uses Python's subprocess library to
+interact with external bioinformatics applications.
+
+Main functionalities:
+
+- Creation of local BLAST databases.
+- Nucleotide sequence similarity searches.
+- Protein sequence similarity searches.
+- Customisable search parameters.
+- Configurable output formats.
+- Thread management.
+
+**Implemented functions:**
+
+| Function | Description |
+|---|---|
+| `run_makeblastdb()` | Create a local BLAST database |
+| `run_blastn()` | Perform nucleotide BLAST searches |
+| `run_blastp()` | Perform protein BLAST searches |
+
+**Source file:** `blast_py/blast_tools.py`
+
+[Explore BLAST Tools](https://github.com/scivera10/bioinformatics-tools-python/tree/main/blast_py)
+
+### 2. GC Analysis
+
+Tools for calculating GC content in biological
+nucleotide sequences.
+
+The module uses Biopython to perform nucleotide
+composition analysis.
+
+Main functionalities:
+
+- Global GC content calculation.
+- GC analysis across non-overlapping sequence windows.
+- Configurable window size.
+- Automated unit testing.
+
+**Implemented functions:**
+
+| Function | Description |
+|---|---|
+| `calcular_gc()` | Calculate global GC content |
+| `calcular_gc_ventanas()` | Calculate GC content across sequence windows |
+
+**Source file:** `gc_analysis/calculate_gc.py`
+
+[Explore GC Analysis](https://github.com/scivera10/bioinformatics-tools-python/tree/main/gc_analysis)
+
+### 3. Sequence Download
+
+Utilities for retrieving nucleotide sequences from
+the National Center for Biotechnology Information
+(NCBI).
+
+The module integrates Biopython's Entrez interface
+with Python file management.
+
+Main functionalities:
+
+- Sequence retrieval using accession identifiers.
+- Automated FASTA file generation.
+- Output directory management.
+- Automated unit testing.
+
+**Implemented function:**
+
+| Function | Description |
+|---|---|
+| `download_sequence()` | Retrieve and save nucleotide sequences from NCBI |
+
+**Source file:** `sequence_download/download_sequences.py`
+
+[Explore Sequence Download](https://github.com/scivera10/bioinformatics-tools-python/tree/main/sequence_download)
+
+### 4. Sequence Quality
+
+Functions for evaluating basic nucleotide sequence
+quality and identifying potential sequence anomalies.
+
+Main functionalities:
+
+- Sequence length assessment.
+- Ambiguous nucleotide counting.
+- Ambiguous nucleotide percentage calculation.
+- IUPAC ambiguity identification.
+- Invalid character detection.
+- Sequence quality summaries.
+
+**Implemented functions:**
+
+| Function | Description |
+|---|---|
+| `count_ambiguous_bases()` | Count ambiguous bases |
+| `calculate_ambiguous_percentage()` | Calculate ambiguous base percentage |
+| `count_iupac_ambiguous_bases()` | Identify IUPAC ambiguous bases |
+| `find_invalid_bases()` | Identify invalid sequence characters |
+| `calculate_iupac_ambiguous_percentage()` | Calculate IUPAC ambiguity percentage |
+| `summarize_sequence_quality()` | Generate a sequence quality summary |
+
+**Source file:** `sequence_quality/sequence_quality.py`
+
+[Explore Sequence Quality](https://github.com/scivera10/bioinformatics-tools-python/tree/main/sequence_quality)
+
+## Software testing
+
+Automated unit tests are implemented using Python's
+built-in unittest framework.
+
+The repository includes tests for:
+
+- GC content calculation.
+- Sequence retrieval.
+- Sequence quality assessment.
+
+Testing supports function validation, maintainability
+and the identification of unexpected behaviour.
+
+## Repository structure
+
+```text
+bioinformatics-tools-python/
+├── README.md
+├── pyproject.toml
+├── blast_py/
+│   ├── blast_tools.py
+│   └── data/
+├── gc_analysis/
+│   ├── README.md
+│   ├── calculate_gc.py
+│   └── test_calculate_gc.py
+├── sequence_download/
+│   ├── README.md
+│   ├── download_sequences.py
+│   └── test_download_sequences.py
+└── sequence_quality/
+    ├── README.md
+    ├── sequence_quality.py
+    └── test_sequence_quality.py
+```
+
+## Technologies
+
+| Technology | Application |
+|---|---|
+| Python | Scientific software development |
+| Biopython | Biological sequence processing |
+| NCBI BLAST+ | Sequence similarity searches |
+| NCBI Entrez | Biological database access |
+| subprocess | External tool automation |
+| pathlib | File and directory management |
+| unittest | Automated software testing |
+| Git | Version control |
+| GitHub | Source code distribution |
+
+## Software development principles
+
+The project is developed with an emphasis on:
+
+- Modular software architecture.
+- Reusable functions.
+- Code readability.
+- Separation of responsibilities.
+- Automated testing.
+- Technical documentation.
+- Version control.
+
+## Technical skills
+
+This project demonstrates experience in:
+
+- Python programming.
+- Computational biology.
+- Biological sequence analysis.
+- Bioinformatics software development.
+- Database access and sequence retrieval.
+- External tool integration.
+- Scientific workflow automation.
+- Unit testing.
+- Software documentation.
+- Version control.
+
+## Development status
+
+This project is under active development.
+
+Additional bioinformatics utilities, analytical
+functions and automated tests will be incorporated
+progressively.
+
+## Project availability
+
+The source code, documentation and testing modules
+are publicly available on GitHub.
+
+---
+
+[<i class="bi bi-github"></i> View GitHub repository](https://github.com/scivera10/bioinformatics-tools-python){.btn .btn-primary}
+
+[<i class="bi bi-book"></i> Read documentation](https://github.com/scivera10/bioinformatics-tools-python#readme){.btn .btn-outline-primary}
+
+[<i class="bi bi-arrow-left"></i> Back to projects](../../projects.qmd){.btn .btn-outline-secondary}
