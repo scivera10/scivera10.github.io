@@ -1,0 +1,18 @@
+
+---
+title: "Projects"
+subtitle: "Bioinformatics workflows and computational research"
+toc: false
+
+listing:
+  contents: "projects/*/index.qmd"
+  type: grid
+  grid-columns: 2
+  categories: true
+  filter-ui: true
+  sort-ui: true
+  fields: [title, description, categories]
+---
+
+A collection of bioinformatics projects, computational
+analyses and reproducible research workflows.

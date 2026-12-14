@@ -1,0 +1,47 @@
+
+---
+title: "Transposable Element Annotation and Comparative Genomics"
+description: "Computational analysis of repetitive elements and comparative genomics in plant genomes."
+categories:
+  - Genomics
+  - Transposable Elements
+  - Comparative Genomics
+  - R
+toc: true
+---
+
+## Overview
+
+This project is based on my research experience at the
+AGR-114 Research Group at the University of Córdoba.
+
+The research involved computational analysis of
+transposable elements, genome annotation and comparative
+genomics.
+
+## Objectives
+
+- Annotate repetitive elements in genomic sequences.
+- Analyse transposable element composition.
+- Perform comparative genomic analyses.
+- Automate data processing and visualisation.
+
+## Technologies
+
+- EDTA
+- panEDTA
+- RepeatModeler
+- R
+- R Markdown
+- Linux
+
+## Computational approaches
+
+The research combined genome annotation tools with
+automated data processing, comparative analyses and
+scientific reporting.
+
+## Results
+
+Research results will be included when they are
+available for public dissemination.

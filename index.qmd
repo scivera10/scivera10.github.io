@@ -1,0 +1,45 @@
+
+---
+title: "Sergio Civera Arroyo"
+subtitle: "Bioinformatics | Computational Biology | Data Science | Open Science"
+
+about:
+  template: trestles
+  links:
+    - icon: github
+      text: GitHub
+      href: https://github.com/scivera10
+
+    - icon: linkedin
+      text: LinkedIn
+      href: https://www.linkedin.com/in/sergio-civera-arroyo/
+
+    - icon: twitter-x
+      text: X
+      href: https://x.com/scivera
+
+    - icon: envelope
+      text: Email
+      href: mailto:civeraarroyosergio@gmail.com
+
+    - icon: file-earmark-pdf
+      text: CV
+      href: documents/CV.pdf
+
+toc: false
+---
+
+
+
+## About me
+
+I am a biologist with an MSc in Bioinformatics, interested in computational biology, omics data analysis and reproducible research.
+
+## Research interests
+
+- Bioinformatics and computational biology
+- Computational genomics
+- Omics data analysis
+- Biological data science
+- Reproducible workflows
+- Open science

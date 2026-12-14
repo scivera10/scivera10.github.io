@@ -1,0 +1,37 @@
+
+---
+title: "Publications"
+subtitle: "Scientific publications and research contributions"
+toc: true
+toc-title: "Contents"
+---
+
+## Peer-reviewed publications
+
+This section will be updated as peer-reviewed publications
+become available.
+
+## Preprints
+
+This section will include publicly available preprints.
+
+## Manuscripts in preparation
+
+Co-author of two research manuscripts currently in
+preparation in the fields of plant genomics and
+genetic improvement.
+
+## Conference contributions
+
+### Jornadas Andaluzas de Bioinformática 2026
+
+**Oral scientific communication — Co-author**
+
+Research on genomic architecture and structural variation
+associated with drought tolerance in *Castanea sativa*.
+
+### Conference organisation
+
+Organising volunteer at the Jornadas Andaluzas de
+Bioinformática 2026, contributing to event logistics
+and coordination.

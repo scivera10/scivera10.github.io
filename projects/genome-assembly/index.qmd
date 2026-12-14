@@ -1,0 +1,48 @@
+
+---
+title: "Reproducible Genome Assembly Workflow"
+description: "Development of a Snakemake workflow for genome assembly using PacBio HiFi and Hi-C sequencing data."
+categories:
+  - Genomics
+  - Snakemake
+  - Workflow Development
+  - Reproducible Research
+toc: true
+---
+
+## Overview
+
+This project was developed as part of my Master's
+thesis in Bioinformatics at Universidad Internacional
+de Valencia (VIU).
+
+The main objective was to design and implement a
+reproducible bioinformatics workflow for plant genome
+assembly using PacBio HiFi and Hi-C sequencing data.
+
+## Objectives
+
+- Automate genome assembly procedures.
+- Integrate long-read and Hi-C sequencing data.
+- Incorporate repetitive-element annotation.
+- Manage software dependencies using Conda.
+- Improve computational reproducibility.
+
+## Technologies
+
+- Snakemake
+- Conda
+- Linux
+- PacBio HiFi
+- Hi-C
+
+## Methodology
+
+The workflow integrates genome assembly and repetitive
+element annotation within a reproducible computational
+framework.
+
+## Results
+
+Further methodological details, workflow diagrams and
+results will be added when available for public sharing.

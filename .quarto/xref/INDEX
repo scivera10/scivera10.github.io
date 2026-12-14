@@ -1,0 +1,29 @@
+{
+  "about.qmd": {
+    "about.html": "677728de"
+  },
+  "index.qmd": {
+    "index.html": "a285b98d"
+  },
+  "blog.qmd": {
+    "blog.html": "cd2fc604"
+  },
+  "cv.qmd": {
+    "cv.html": "0710d501"
+  },
+  "projects.qmd": {
+    "projects.html": "4d60f36e"
+  },
+  "publications.qmd": {
+    "publications.html": "26d2a99a"
+  },
+  "research.qmd": {
+    "research.html": "68f37b33"
+  },
+  "projects/genome-assembly/index.qmd": {
+    "index.html": "c1061f97"
+  },
+  "projects/transposable-elements/index.qmd": {
+    "index.html": "8e66f308"
+  }
+}

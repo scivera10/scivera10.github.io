@@ -1,0 +1,85 @@
+
+---
+title: "Research"
+subtitle: "Research interests and scientific background"
+toc: true
+toc-title: "Contents"
+---
+
+## Research overview
+
+My research interests lie at the intersection of biology,
+computer science and data science.
+
+I am interested in applying computational approaches to
+understand biological systems, analyse complex omics
+datasets and develop reproducible bioinformatics workflows.
+
+My previous research experience has focused on plant genomics,
+but I am interested in exploring computational biology across
+different organisms and biological disciplines.
+
+## Research interests
+
+### Computational biology and bioinformatics
+
+- Computational analysis of biological systems.
+- Development of bioinformatics methodologies.
+- Biological sequence analysis.
+- Integration of biological and computational approaches.
+
+### Genomics and omics data analysis
+
+- Genome assembly and annotation.
+- Comparative genomics.
+- Structural variation.
+- Transposable elements.
+- Transcriptomics and gene expression analysis.
+- Multi-omics data integration.
+
+### Biological data science
+
+- Statistical analysis of biological data.
+- Exploratory data analysis.
+- Scientific data visualisation.
+- Machine learning applications in biology.
+
+### Reproducible research
+
+- Automated bioinformatics workflows.
+- Workflow management systems.
+- Computational reproducibility.
+- Software environment management.
+- Scientific documentation.
+- Open science and FAIR data principles.
+
+## Previous research experience
+
+### Comparative genomics and genome annotation
+
+During my research internship at the AGR-114 Research Group
+at the University of Córdoba, I worked on comparative
+genomics, transposable element annotation and the development
+of automated analytical workflows.
+
+### Genome assembly and workflow development
+
+My Master's thesis focused on the design and implementation
+of a reproducible Snakemake workflow for genome assembly
+using PacBio HiFi and Hi-C sequencing technologies.
+
+### Molecular biology and genetics
+
+My laboratory experience includes DNA extraction, PCR and
+gel electrophoresis, complementing my computational
+background with experimental approaches.
+
+## Future research directions
+
+I am interested in exploring new research opportunities in
+bioinformatics, computational biology and biological data
+science, particularly within collaborative and
+multidisciplinary research environments.
+
+I am open to PhD and research opportunities across
+different areas of life sciences.

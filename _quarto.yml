@@ -1,0 +1,51 @@
+
+project:
+  type: website
+
+website:
+  title: "Sergio Civera Arroyo"
+  description: "Bioinformatics | Computational Genomics | Data Science | Workflow Development"
+  site-url: https://scivera10.github.io
+
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: cv.qmd
+        text: CV
+      - href: research.qmd
+        text: Research
+      - href: projects.qmd
+        text: Projects
+      - href: publications.qmd
+        text: Publications
+
+    right:
+      - icon: github
+        href: https://github.com/scivera10
+        aria-label: GitHub
+
+      - icon: linkedin
+        href: https://www.linkedin.com/in/sergio-civera-arroyo/
+        aria-label: LinkedIn
+
+      - icon: twitter-x
+        href: https://x.com/scivera
+        aria-label: X
+
+      - icon: envelope
+        href: mailto:civeraarroyosergio@gmail.com
+        aria-label: Email
+
+  page-footer:
+    center: "© 2026 Sergio Civera Arroyo"
+
+format:
+  html:
+    theme:
+      light: flatly
+      dark: darkly
+    css: styles.css
+    toc: true
+
+lang: en

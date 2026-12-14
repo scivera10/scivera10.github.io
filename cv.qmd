@@ -1,0 +1,148 @@
+
+---
+title: "Sergio Civera Arroyo"
+subtitle: "Bioinformatics | Data Science | Workflow Development"
+toc: true
+toc-title: "Contents"
+toc-location: right
+---
+
+[Download CV (PDF)](documents/CV.pdf){.btn .btn-primary}
+
+
+## Professional profile
+
+Biologist with an MSc in Bioinformatics and experience in
+computational genomics, genome annotation and biological
+data analysis.
+
+My background combines computational and experimental
+approaches, with particular experience in developing
+reproducible bioinformatics workflows using Snakemake,
+Python, R and Conda.
+
+My professional interests include computational biology,
+omics data analysis, biological data science, workflow
+development and reproducible research.
+
+## Education
+
+### MSc in Bioinformatics
+
+**Universidad Internacional de Valencia (VIU)**
+
+*October 2025 – October 2026*
+
+**Master's thesis**
+
+Design and implementation of a reproducible Snakemake
+workflow for plant genome assembly using PacBio HiFi
+and Hi-C sequencing data, integrating repetitive-element
+annotation and Conda-based software environments.
+
+### BSc in Biology
+
+**Universidad de Córdoba (UCO)**
+
+*September 2021 – June 2025*
+
+**Bachelor's thesis**
+
+Investigation of the probiotic potential of
+*Debaryomyces hansenii* strains.
+
+## Research and laboratory experience
+
+### Bioinformatics Research Intern
+
+**AGR-114 Research Group | Universidad de Córdoba**
+
+*March 2026 – July 2026*
+
+- Comparative genomics and transposable element analysis.
+- Genome annotation using EDTA, panEDTA and RepeatModeler.
+- Development of automated bioinformatics workflows.
+- Data processing, visualisation and reporting using R Markdown.
+- Phylogenetic analysis and protein structure prediction using AlphaFold.
+- Contribution to drought-related research in *Castanea sativa*.
+
+### Molecular Genetics Intern
+
+**Animal Breeding Consulting S.L.**
+
+*April 2025 – May 2025*
+
+- DNA extraction.
+- Polymerase chain reaction (PCR).
+- Gel electrophoresis.
+- Genetic data handling.
+
+## Scientific activity
+
+Co-author of two research manuscripts currently in
+preparation on plant genomics and genetic improvement.
+
+## Conferences
+
+### Jornadas Andaluzas de Bioinformática 2026
+
+**Participant and Organizing Volunteer**
+
+- Co-author of an oral scientific communication on genomic
+  architecture and structural variation associated with
+  drought tolerance in *Castanea sativa*.
+- Contribution to conference organisation, logistics
+  and coordination.
+
+## Technical skills
+
+### Programming and scripting
+
+- Python
+- R
+- Bash
+- Linux
+
+### Bioinformatics and omics data analysis
+
+- Next-generation sequencing (NGS)
+- Sequencing quality control
+- Genome assembly and annotation
+- Comparative genomics
+- Sequence alignment
+- Transposable element analysis
+- K-mer analysis
+- RNA-seq
+- Differential gene expression analysis
+- Phylogenetic analysis
+
+### Bioinformatics software
+
+- EDTA and panEDTA
+- RepeatModeler
+- FastQC
+- BWA and Bowtie2
+- SAMtools
+- SPAdes
+- AlphaFold
+- KMC
+- GenomeScope 2.0
+
+### Workflow development and reproducibility
+
+- Snakemake
+- Conda
+- Git and GitHub
+- R Markdown
+
+### Molecular biology
+
+- DNA extraction
+- PCR
+- Gel electrophoresis
+
+
+## Languages
+
+- Spanish
+- English — B1 (currently preparing for B2)
