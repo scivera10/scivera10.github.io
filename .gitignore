@@ -1,0 +1,24 @@
+
+# Quarto
+/.quarto/
+/_site/
+/.quarto_ipynb/
+
+# Temporary files
+/tmp.py
+
+# Python
+__pycache__/
+.venv/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# Environment variables
+.env
+
+# Windows
+Thumbs.db
+Desktop.ini
