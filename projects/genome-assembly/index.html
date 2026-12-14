@@ -6,9 +6,10 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Development of a Snakemake workflow for genome assembly using PacBio HiFi and Hi-C sequencing data.">
+<meta name="author" content="Sergio Civera Arroyo">
+<meta name="description" content="A modular and reproducible Snakemake workflow for genome assembly and repetitive element annotation using PacBio HiFi and Illumina Hi-C sequencing data.">
 
-<title>Reproducible Genome Assembly Workflow – Sergio Civera Arroyo</title>
+<title>Genome Assembly and Repeat Annotation Workflow – Sergio Civera Arroyo</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,6 +27,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -79,6 +115,9 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script src="../../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 <link rel="stylesheet" href="../../styles.css">
@@ -327,14 +366,34 @@ ul.task-list li input[type="checkbox"] {
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
+    <h2 id="toc-title">Contents</h2>
    
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#objectives" id="toc-objectives" class="nav-link" data-scroll-target="#objectives">Objectives</a></li>
+  <li><a href="#workflow-architecture" id="toc-workflow-architecture" class="nav-link" data-scroll-target="#workflow-architecture">Workflow architecture</a>
+  <ul class="collapse">
+  <li><a href="#preprocessing-and-quality-control" id="toc-preprocessing-and-quality-control" class="nav-link" data-scroll-target="#preprocessing-and-quality-control">1. Preprocessing and quality control</a></li>
+  <li><a href="#genome-assembly" id="toc-genome-assembly" class="nav-link" data-scroll-target="#genome-assembly">2. Genome assembly</a></li>
+  <li><a href="#hi-c-mapping-and-chromosome-scaffolding" id="toc-hi-c-mapping-and-chromosome-scaffolding" class="nav-link" data-scroll-target="#hi-c-mapping-and-chromosome-scaffolding">3. Hi-C mapping and chromosome scaffolding</a></li>
+  <li><a href="#repetitive-element-annotation" id="toc-repetitive-element-annotation" class="nav-link" data-scroll-target="#repetitive-element-annotation">4. Repetitive element annotation</a></li>
+  </ul></li>
+  <li><a href="#repository-structure" id="toc-repository-structure" class="nav-link" data-scroll-target="#repository-structure">Repository structure</a>
+  <ul class="collapse">
+  <li><a href="#workflow-management" id="toc-workflow-management" class="nav-link" data-scroll-target="#workflow-management">Workflow management</a></li>
+  <li><a href="#configuration" id="toc-configuration" class="nav-link" data-scroll-target="#configuration">Configuration</a></li>
+  <li><a href="#software-environments" id="toc-software-environments" class="nav-link" data-scroll-target="#software-environments">Software environments</a></li>
+  <li><a href="#auxiliary-scripts" id="toc-auxiliary-scripts" class="nav-link" data-scroll-target="#auxiliary-scripts">Auxiliary scripts</a></li>
+  </ul></li>
+  <li><a href="#computational-reproducibility" id="toc-computational-reproducibility" class="nav-link" data-scroll-target="#computational-reproducibility">Computational reproducibility</a></li>
+  <li><a href="#workflow-execution" id="toc-workflow-execution" class="nav-link" data-scroll-target="#workflow-execution">Workflow execution</a>
+  <ul class="collapse">
+  <li><a href="#dry-run" id="toc-dry-run" class="nav-link" data-scroll-target="#dry-run">Dry run</a></li>
+  <li><a href="#workflow-execution-1" id="toc-workflow-execution-1" class="nav-link" data-scroll-target="#workflow-execution-1">Workflow execution</a></li>
+  </ul></li>
   <li><a href="#technologies" id="toc-technologies" class="nav-link" data-scroll-target="#technologies">Technologies</a></li>
-  <li><a href="#methodology" id="toc-methodology" class="nav-link" data-scroll-target="#methodology">Methodology</a></li>
-  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
+  <li><a href="#technical-skills" id="toc-technical-skills" class="nav-link" data-scroll-target="#technical-skills">Technical skills</a></li>
+  <li><a href="#project-availability" id="toc-project-availability" class="nav-link" data-scroll-target="#project-availability">Project availability</a></li>
   </ul>
 </nav>
     </div>
@@ -344,9 +403,12 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Reproducible Genome Assembly Workflow</h1>
+<h1 class="title">Genome Assembly and Repeat Annotation Workflow</h1>
+<p class="subtitle lead">Master’s Thesis in Bioinformatics</p>
   <div class="quarto-categories">
+    <div class="quarto-category">Bioinformatics</div>
     <div class="quarto-category">Genomics</div>
+    <div class="quarto-category">Genome Assembly</div>
     <div class="quarto-category">Snakemake</div>
     <div class="quarto-category">Workflow Development</div>
     <div class="quarto-category">Reproducible Research</div>
@@ -355,13 +417,19 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    Development of a Snakemake workflow for genome assembly using PacBio HiFi and Hi-C sequencing data.
+    A modular and reproducible Snakemake workflow for genome assembly and repetitive element annotation using PacBio HiFi and Illumina Hi-C sequencing data.
   </div>
 </div>
 
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Sergio Civera Arroyo </p>
+          </div>
+  </div>
     
   
     
@@ -372,38 +440,331 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p><a href="https://github.com/scivera10/tfm_bioinformatics" class="btn btn-primary"><i class="bi bi-github"></i> Source code on GitHub</a></p>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>This project was developed as part of my Master’s thesis in Bioinformatics at Universidad Internacional de Valencia (VIU).</p>
-<p>The main objective was to design and implement a reproducible bioinformatics workflow for plant genome assembly using PacBio HiFi and Hi-C sequencing data.</p>
+<p>This project was developed as part of my Master’s thesis in Bioinformatics at Universidad Internacional de Valencia (VIU) in 2026.</p>
+<p>The project focuses on the design and implementation of a modular and reproducible bioinformatics workflow for plant genome assembly and repetitive element annotation using PacBio HiFi and Illumina Hi-C sequencing data.</p>
+<p>The workflow integrates multiple bioinformatics tools within a unified computational framework managed by Snakemake and Conda.</p>
 </section>
 <section id="objectives" class="level2">
 <h2 class="anchored" data-anchor-id="objectives">Objectives</h2>
 <ul>
+<li>Design a modular bioinformatics workflow.</li>
 <li>Automate genome assembly procedures.</li>
-<li>Integrate long-read and Hi-C sequencing data.</li>
-<li>Incorporate repetitive-element annotation.</li>
-<li>Manage software dependencies using Conda.</li>
-<li>Improve computational reproducibility.</li>
+<li>Integrate PacBio HiFi and Illumina Hi-C sequencing data.</li>
+<li>Estimate genome characteristics using k-mer analysis.</li>
+<li>Evaluate genome assembly quality.</li>
+<li>Reduce haplotypic redundancy.</li>
+<li>Perform chromosome-scale scaffolding.</li>
+<li>Identify and annotate repetitive elements.</li>
+<li>Facilitate computational reproducibility.</li>
 </ul>
+</section>
+<section id="workflow-architecture" class="level2">
+<h2 class="anchored" data-anchor-id="workflow-architecture">Workflow architecture</h2>
+<p>The workflow is organised into four main modules, covering preprocessing, genome assembly, chromosome scaffolding and repetitive element annotation.</p>
+<div class="cell" data-fig-width="7" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TD
+
+    A["PacBio HiFi reads"]
+    B["Illumina Hi-C reads"]
+
+    A --&gt; C["HiFi quality control"]
+    A --&gt; E["K-mer analysis"]
+    B --&gt; D["Hi-C preprocessing"]
+
+    E --&gt; F["Genome characterisation"]
+
+    C --&gt; G["Genome assembly"]
+    D --&gt; G
+
+    G --&gt; H["Assembly quality assessment"]
+    G --&gt; I["Haplotypic redundancy removal"]
+
+    I --&gt; J["Hi-C mapping"]
+    D --&gt; J
+
+    J --&gt; K["Chromosome scaffolding"]
+
+    K --&gt; L["Repetitive element annotation"]
+
+    L --&gt; M["LTR retrotransposons"]
+    L --&gt; N["Repetitive elements"]
+    L --&gt; O["Microsatellites"]
+    L --&gt; P["Tandem repeats"]
+</pre>
+</div>
+<p></p><figcaption> Conceptual overview of the genome assembly and repeat annotation workflow.</figcaption> </figure><p></p>
+</div>
+</div>
+</div>
+<p>The diagram represents a simplified conceptual overview of the pipeline rather than the complete Snakemake dependency graph.</p>
+<section id="preprocessing-and-quality-control" class="level3">
+<h3 class="anchored" data-anchor-id="preprocessing-and-quality-control">1. Preprocessing and quality control</h3>
+<p>This module focuses on sequencing data quality assessment, preprocessing and genome characterisation.</p>
+<p>Main tasks include:</p>
+<ul>
+<li>Quality assessment of PacBio HiFi reads.</li>
+<li>Filtering and trimming of Illumina Hi-C reads.</li>
+<li>Sequence statistics.</li>
+<li>K-mer counting and analysis.</li>
+<li>Estimation of genome characteristics.</li>
+</ul>
+<p><strong>Bioinformatics tools:</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NanoPlot</td>
+<td>Long-read quality assessment</td>
+</tr>
+<tr class="even">
+<td>fastp</td>
+<td>Short-read filtering and trimming</td>
+</tr>
+<tr class="odd">
+<td>SeqKit</td>
+<td>Sequence manipulation and statistics</td>
+</tr>
+<tr class="even">
+<td>KMC</td>
+<td>K-mer counting</td>
+</tr>
+<tr class="odd">
+<td>GenomeScope 2.0</td>
+<td>Genome characterisation</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="genome-assembly" class="level3">
+<h3 class="anchored" data-anchor-id="genome-assembly">2. Genome assembly</h3>
+<p>This module integrates long-read and Hi-C sequencing data to generate a primary genome assembly.</p>
+<p>Main tasks include:</p>
+<ul>
+<li>Genome assembly in phased mode.</li>
+<li>Assembly quality assessment.</li>
+<li>Assessment of gene-space completeness.</li>
+<li>Identification and removal of haplotypic redundancy.</li>
+</ul>
+<p><strong>Bioinformatics tools:</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>hifiasm</td>
+<td>Genome assembly</td>
+</tr>
+<tr class="even">
+<td>BUSCO</td>
+<td>Assembly completeness assessment</td>
+</tr>
+<tr class="odd">
+<td>QUAST</td>
+<td>Assembly quality assessment</td>
+</tr>
+<tr class="even">
+<td>purge_dups</td>
+<td>Haplotypic redundancy removal</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="hi-c-mapping-and-chromosome-scaffolding" class="level3">
+<h3 class="anchored" data-anchor-id="hi-c-mapping-and-chromosome-scaffolding">3. Hi-C mapping and chromosome scaffolding</h3>
+<p>This module uses Hi-C sequencing information to generate chromosome-scale scaffolds.</p>
+<p>The mapping procedure follows the Arima Genomics Hi-C mapping protocol.</p>
+<p>Main tasks include:</p>
+<ul>
+<li>Hi-C read alignment.</li>
+<li>Alignment processing and filtering.</li>
+<li>Hi-C contact information processing.</li>
+<li>Chromosome-scale scaffolding.</li>
+</ul>
+<p><strong>Bioinformatics tools:</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Arima mapping pipeline</td>
+<td>Hi-C mapping and processing</td>
+</tr>
+<tr class="even">
+<td>YaHS</td>
+<td>Chromosome-scale scaffolding</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="repetitive-element-annotation" class="level3">
+<h3 class="anchored" data-anchor-id="repetitive-element-annotation">4. Repetitive element annotation</h3>
+<p>The final module focuses on the identification and annotation of repetitive DNA sequences.</p>
+<p>Main tasks include:</p>
+<ul>
+<li>Identification of LTR retrotransposons.</li>
+<li>Classification of transposable elements.</li>
+<li>Repetitive sequence annotation.</li>
+<li>Microsatellite identification.</li>
+<li>Tandem repeat identification.</li>
+</ul>
+</section>
+</section>
+<section id="repository-structure" class="level2">
+<h2 class="anchored" data-anchor-id="repository-structure">Repository structure</h2>
+<p>The source code is organised into independent modules, configuration files, software environments and auxiliary scripts.</p>
+<pre class="text"><code>tfm_bioinformatics/
+├── Snakefile
+├── README.md
+├── config/
+│   └── config.yaml
+├── rules/
+│   ├── preprocessing.smk
+│   ├── assembly.smk
+│   ├── arima_yahs.smk
+│   └── repeat_annotation.smk
+├── envs/
+└── scripts/</code></pre>
+<section id="workflow-management" class="level3">
+<h3 class="anchored" data-anchor-id="workflow-management">Workflow management</h3>
+<p>The main Snakefile coordinates the different workflow modules and manages task dependencies.</p>
+</section>
+<section id="configuration" class="level3">
+<h3 class="anchored" data-anchor-id="configuration">Configuration</h3>
+<p>A central YAML configuration file defines input files and software parameters.</p>
+</section>
+<section id="software-environments" class="level3">
+<h3 class="anchored" data-anchor-id="software-environments">Software environments</h3>
+<p>Dedicated Conda environments specify the software dependencies and versions required by the workflow.</p>
+</section>
+<section id="auxiliary-scripts" class="level3">
+<h3 class="anchored" data-anchor-id="auxiliary-scripts">Auxiliary scripts</h3>
+<p>Additional scripts support data processing and specific bioinformatics tasks.</p>
+</section>
+</section>
+<section id="computational-reproducibility" class="level2">
+<h2 class="anchored" data-anchor-id="computational-reproducibility">Computational reproducibility</h2>
+<p>Reproducibility is a central component of this project.</p>
+<p>The workflow incorporates:</p>
+<ul>
+<li>Modular Snakemake rules.</li>
+<li>Automated dependency management.</li>
+<li>Dedicated Conda environments.</li>
+<li>Explicit software versions.</li>
+<li>Centralised configuration.</li>
+<li>Automated task scheduling.</li>
+<li>Structured output directories.</li>
+<li>Execution logs.</li>
+</ul>
+<p>This architecture facilitates workflow maintenance, adaptation and computational reproducibility.</p>
+</section>
+<section id="workflow-execution" class="level2">
+<h2 class="anchored" data-anchor-id="workflow-execution">Workflow execution</h2>
+<p>The workflow was developed and tested in a Google Colab environment using Snakemake and Conda.</p>
+<p>The repository provides instructions for configuring input data and executing the pipeline.</p>
+<section id="dry-run" class="level3">
+<h3 class="anchored" data-anchor-id="dry-run">Dry run</h3>
+<p>A dry run allows the workflow structure and task dependencies to be checked without executing the bioinformatics tools.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">snakemake</span> <span class="at">-n</span> <span class="at">--use-conda</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="workflow-execution-1" class="level3">
+<h3 class="anchored" data-anchor-id="workflow-execution-1">Workflow execution</h3>
+<p>The following command illustrates how the workflow can be executed using four CPU cores:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">snakemake</span> <span class="at">--use-conda</span> <span class="at">--cores</span> 4</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Actual computational requirements depend on the sequencing data, genome characteristics and available hardware.</p>
+</section>
 </section>
 <section id="technologies" class="level2">
 <h2 class="anchored" data-anchor-id="technologies">Technologies</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Technology</th>
+<th>Application</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Snakemake</td>
+<td>Workflow management and automation</td>
+</tr>
+<tr class="even">
+<td>Conda</td>
+<td>Software environment management</td>
+</tr>
+<tr class="odd">
+<td>Linux</td>
+<td>Computational environment</td>
+</tr>
+<tr class="even">
+<td>Bash</td>
+<td>Command-line operations</td>
+</tr>
+<tr class="odd">
+<td>YAML</td>
+<td>Workflow configuration</td>
+</tr>
+<tr class="even">
+<td>Python</td>
+<td>Auxiliary computational tasks</td>
+</tr>
+<tr class="odd">
+<td>Git</td>
+<td>Version control</td>
+</tr>
+<tr class="even">
+<td>GitHub</td>
+<td>Source code distribution</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="technical-skills" class="level2">
+<h2 class="anchored" data-anchor-id="technical-skills">Technical skills</h2>
+<p>This project demonstrates experience in:</p>
 <ul>
-<li>Snakemake</li>
-<li>Conda</li>
-<li>Linux</li>
-<li>PacBio HiFi</li>
-<li>Hi-C</li>
+<li>Bioinformatics workflow development.</li>
+<li>Computational genomics.</li>
+<li>Next-generation sequencing data processing.</li>
+<li>Long-read genome assembly.</li>
+<li>Hi-C data integration.</li>
+<li>Genome quality assessment.</li>
+<li>Repetitive element annotation.</li>
+<li>Computational automation.</li>
+<li>Software dependency management.</li>
+<li>Reproducible research.</li>
+<li>Scientific software documentation.</li>
+<li>Version control.</li>
 </ul>
 </section>
-<section id="methodology" class="level2">
-<h2 class="anchored" data-anchor-id="methodology">Methodology</h2>
-<p>The workflow integrates genome assembly and repetitive element annotation within a reproducible computational framework.</p>
-</section>
-<section id="results" class="level2">
-<h2 class="anchored" data-anchor-id="results">Results</h2>
-<p>Further methodological details, workflow diagrams and results will be added when available for public sharing.</p>
+<section id="project-availability" class="level2">
+<h2 class="anchored" data-anchor-id="project-availability">Project availability</h2>
+<p>The workflow source code, configuration files, software environments, auxiliary scripts and execution instructions are publicly available on GitHub.</p>
+<p>The full Master’s thesis, original sequencing data and unpublished scientific results are not included in this portfolio.</p>
+<hr>
+<p><a href="https://github.com/scivera10/tfm_bioinformatics" class="btn btn-primary"><i class="bi bi-github"></i> View GitHub repository</a></p>
+<p><a href="https://github.com/scivera10/tfm_bioinformatics#readme" class="btn btn-outline-primary"><i class="bi bi-book"></i> Read documentation</a></p>
+<p><a href="../../projects.html" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Back to projects</a></p>
 
 
 </section>

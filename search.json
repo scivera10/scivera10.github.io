@@ -39,49 +39,77 @@
     "href": "projects.html",
     "title": "Projects",
     "section": "",
-    "text": "A collection of bioinformatics projects, computational analyses and reproducible research workflows.\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Title\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n\nReproducible Genome Assembly Workflow\n\n\n\nGenomics\n\nSnakemake\n\nWorkflow Development\n\nReproducible Research\n\n\n\nDevelopment of a Snakemake workflow for genome assembly using PacBio HiFi and Hi-C sequencing data.\n\n\n\n\n\n\n\n\n\nTransposable Element Annotation and Comparative Genomics\n\n\n\nGenomics\n\nTransposable Elements\n\nComparative Genomics\n\nR\n\n\n\nComputational analysis of repetitive elements and comparative genomics in plant genomes.\n\n\n\n\n\nNo matching items"
+    "text": "A collection of bioinformatics projects, computational analyses and reproducible research workflows.\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Title\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n\nGenome Assembly and Repeat Annotation Workflow\n\n\n\nBioinformatics\n\nGenomics\n\nGenome Assembly\n\nSnakemake\n\nWorkflow Development\n\nReproducible Research\n\n\n\nA modular and reproducible Snakemake workflow for genome assembly and repetitive element annotation using PacBio HiFi and Illumina Hi-C sequencing data.\n\n\n\n\n\n\n\n\n\nTransposable Element Annotation and Comparative Genomics\n\n\n\nGenomics\n\nTransposable Elements\n\nComparative Genomics\n\nR\n\n\n\nComputational analysis of repetitive elements and comparative genomics in plant genomes.\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "projects/genome-assembly/index.html",
     "href": "projects/genome-assembly/index.html",
-    "title": "Reproducible Genome Assembly Workflow",
+    "title": "Genome Assembly and Repeat Annotation Workflow",
     "section": "",
-    "text": "This project was developed as part of my Master’s thesis in Bioinformatics at Universidad Internacional de Valencia (VIU).\nThe main objective was to design and implement a reproducible bioinformatics workflow for plant genome assembly using PacBio HiFi and Hi-C sequencing data."
+    "text": "Source code on GitHub"
   },
   {
     "objectID": "projects/genome-assembly/index.html#overview",
     "href": "projects/genome-assembly/index.html#overview",
-    "title": "Reproducible Genome Assembly Workflow",
-    "section": "",
-    "text": "This project was developed as part of my Master’s thesis in Bioinformatics at Universidad Internacional de Valencia (VIU).\nThe main objective was to design and implement a reproducible bioinformatics workflow for plant genome assembly using PacBio HiFi and Hi-C sequencing data."
+    "title": "Genome Assembly and Repeat Annotation Workflow",
+    "section": "Overview",
+    "text": "Overview\nThis project was developed as part of my Master’s thesis in Bioinformatics at Universidad Internacional de Valencia (VIU) in 2026.\nThe project focuses on the design and implementation of a modular and reproducible bioinformatics workflow for plant genome assembly and repetitive element annotation using PacBio HiFi and Illumina Hi-C sequencing data.\nThe workflow integrates multiple bioinformatics tools within a unified computational framework managed by Snakemake and Conda."
   },
   {
     "objectID": "projects/genome-assembly/index.html#objectives",
     "href": "projects/genome-assembly/index.html#objectives",
-    "title": "Reproducible Genome Assembly Workflow",
+    "title": "Genome Assembly and Repeat Annotation Workflow",
     "section": "Objectives",
-    "text": "Objectives\n\nAutomate genome assembly procedures.\nIntegrate long-read and Hi-C sequencing data.\nIncorporate repetitive-element annotation.\nManage software dependencies using Conda.\nImprove computational reproducibility."
+    "text": "Objectives\n\nDesign a modular bioinformatics workflow.\nAutomate genome assembly procedures.\nIntegrate PacBio HiFi and Illumina Hi-C sequencing data.\nEstimate genome characteristics using k-mer analysis.\nEvaluate genome assembly quality.\nReduce haplotypic redundancy.\nPerform chromosome-scale scaffolding.\nIdentify and annotate repetitive elements.\nFacilitate computational reproducibility."
+  },
+  {
+    "objectID": "projects/genome-assembly/index.html#workflow-architecture",
+    "href": "projects/genome-assembly/index.html#workflow-architecture",
+    "title": "Genome Assembly and Repeat Annotation Workflow",
+    "section": "Workflow architecture",
+    "text": "Workflow architecture\nThe workflow is organised into four main modules, covering preprocessing, genome assembly, chromosome scaffolding and repetitive element annotation.\n\n\n\n\n\n\nflowchart TD\n\n    A[\"PacBio HiFi reads\"]\n    B[\"Illumina Hi-C reads\"]\n\n    A --&gt; C[\"HiFi quality control\"]\n    A --&gt; E[\"K-mer analysis\"]\n    B --&gt; D[\"Hi-C preprocessing\"]\n\n    E --&gt; F[\"Genome characterisation\"]\n\n    C --&gt; G[\"Genome assembly\"]\n    D --&gt; G\n\n    G --&gt; H[\"Assembly quality assessment\"]\n    G --&gt; I[\"Haplotypic redundancy removal\"]\n\n    I --&gt; J[\"Hi-C mapping\"]\n    D --&gt; J\n\n    J --&gt; K[\"Chromosome scaffolding\"]\n\n    K --&gt; L[\"Repetitive element annotation\"]\n\n    L --&gt; M[\"LTR retrotransposons\"]\n    L --&gt; N[\"Repetitive elements\"]\n    L --&gt; O[\"Microsatellites\"]\n    L --&gt; P[\"Tandem repeats\"]\n\n\n Conceptual overview of the genome assembly and repeat annotation workflow. \n\n\n\nThe diagram represents a simplified conceptual overview of the pipeline rather than the complete Snakemake dependency graph.\n\n1. Preprocessing and quality control\nThis module focuses on sequencing data quality assessment, preprocessing and genome characterisation.\nMain tasks include:\n\nQuality assessment of PacBio HiFi reads.\nFiltering and trimming of Illumina Hi-C reads.\nSequence statistics.\nK-mer counting and analysis.\nEstimation of genome characteristics.\n\nBioinformatics tools:\n\n\n\nTool\nPurpose\n\n\n\n\nNanoPlot\nLong-read quality assessment\n\n\nfastp\nShort-read filtering and trimming\n\n\nSeqKit\nSequence manipulation and statistics\n\n\nKMC\nK-mer counting\n\n\nGenomeScope 2.0\nGenome characterisation\n\n\n\n\n\n2. Genome assembly\nThis module integrates long-read and Hi-C sequencing data to generate a primary genome assembly.\nMain tasks include:\n\nGenome assembly in phased mode.\nAssembly quality assessment.\nAssessment of gene-space completeness.\nIdentification and removal of haplotypic redundancy.\n\nBioinformatics tools:\n\n\n\nTool\nPurpose\n\n\n\n\nhifiasm\nGenome assembly\n\n\nBUSCO\nAssembly completeness assessment\n\n\nQUAST\nAssembly quality assessment\n\n\npurge_dups\nHaplotypic redundancy removal\n\n\n\n\n\n3. Hi-C mapping and chromosome scaffolding\nThis module uses Hi-C sequencing information to generate chromosome-scale scaffolds.\nThe mapping procedure follows the Arima Genomics Hi-C mapping protocol.\nMain tasks include:\n\nHi-C read alignment.\nAlignment processing and filtering.\nHi-C contact information processing.\nChromosome-scale scaffolding.\n\nBioinformatics tools:\n\n\n\nTool\nPurpose\n\n\n\n\nArima mapping pipeline\nHi-C mapping and processing\n\n\nYaHS\nChromosome-scale scaffolding\n\n\n\n\n\n4. Repetitive element annotation\nThe final module focuses on the identification and annotation of repetitive DNA sequences.\nMain tasks include:\n\nIdentification of LTR retrotransposons.\nClassification of transposable elements.\nRepetitive sequence annotation.\nMicrosatellite identification.\nTandem repeat identification."
+  },
+  {
+    "objectID": "projects/genome-assembly/index.html#repository-structure",
+    "href": "projects/genome-assembly/index.html#repository-structure",
+    "title": "Genome Assembly and Repeat Annotation Workflow",
+    "section": "Repository structure",
+    "text": "Repository structure\nThe source code is organised into independent modules, configuration files, software environments and auxiliary scripts.\ntfm_bioinformatics/\n├── Snakefile\n├── README.md\n├── config/\n│   └── config.yaml\n├── rules/\n│   ├── preprocessing.smk\n│   ├── assembly.smk\n│   ├── arima_yahs.smk\n│   └── repeat_annotation.smk\n├── envs/\n└── scripts/\n\nWorkflow management\nThe main Snakefile coordinates the different workflow modules and manages task dependencies.\n\n\nConfiguration\nA central YAML configuration file defines input files and software parameters.\n\n\nSoftware environments\nDedicated Conda environments specify the software dependencies and versions required by the workflow.\n\n\nAuxiliary scripts\nAdditional scripts support data processing and specific bioinformatics tasks."
+  },
+  {
+    "objectID": "projects/genome-assembly/index.html#computational-reproducibility",
+    "href": "projects/genome-assembly/index.html#computational-reproducibility",
+    "title": "Genome Assembly and Repeat Annotation Workflow",
+    "section": "Computational reproducibility",
+    "text": "Computational reproducibility\nReproducibility is a central component of this project.\nThe workflow incorporates:\n\nModular Snakemake rules.\nAutomated dependency management.\nDedicated Conda environments.\nExplicit software versions.\nCentralised configuration.\nAutomated task scheduling.\nStructured output directories.\nExecution logs.\n\nThis architecture facilitates workflow maintenance, adaptation and computational reproducibility."
+  },
+  {
+    "objectID": "projects/genome-assembly/index.html#workflow-execution",
+    "href": "projects/genome-assembly/index.html#workflow-execution",
+    "title": "Genome Assembly and Repeat Annotation Workflow",
+    "section": "Workflow execution",
+    "text": "Workflow execution\nThe workflow was developed and tested in a Google Colab environment using Snakemake and Conda.\nThe repository provides instructions for configuring input data and executing the pipeline.\n\nDry run\nA dry run allows the workflow structure and task dependencies to be checked without executing the bioinformatics tools.\nsnakemake -n --use-conda\n\n\nWorkflow execution\nThe following command illustrates how the workflow can be executed using four CPU cores:\nsnakemake --use-conda --cores 4\nActual computational requirements depend on the sequencing data, genome characteristics and available hardware."
   },
   {
     "objectID": "projects/genome-assembly/index.html#technologies",
     "href": "projects/genome-assembly/index.html#technologies",
-    "title": "Reproducible Genome Assembly Workflow",
+    "title": "Genome Assembly and Repeat Annotation Workflow",
     "section": "Technologies",
-    "text": "Technologies\n\nSnakemake\nConda\nLinux\nPacBio HiFi\nHi-C"
+    "text": "Technologies\n\n\n\nTechnology\nApplication\n\n\n\n\nSnakemake\nWorkflow management and automation\n\n\nConda\nSoftware environment management\n\n\nLinux\nComputational environment\n\n\nBash\nCommand-line operations\n\n\nYAML\nWorkflow configuration\n\n\nPython\nAuxiliary computational tasks\n\n\nGit\nVersion control\n\n\nGitHub\nSource code distribution"
   },
   {
-    "objectID": "projects/genome-assembly/index.html#methodology",
-    "href": "projects/genome-assembly/index.html#methodology",
-    "title": "Reproducible Genome Assembly Workflow",
-    "section": "Methodology",
-    "text": "Methodology\nThe workflow integrates genome assembly and repetitive element annotation within a reproducible computational framework."
+    "objectID": "projects/genome-assembly/index.html#technical-skills",
+    "href": "projects/genome-assembly/index.html#technical-skills",
+    "title": "Genome Assembly and Repeat Annotation Workflow",
+    "section": "Technical skills",
+    "text": "Technical skills\nThis project demonstrates experience in:\n\nBioinformatics workflow development.\nComputational genomics.\nNext-generation sequencing data processing.\nLong-read genome assembly.\nHi-C data integration.\nGenome quality assessment.\nRepetitive element annotation.\nComputational automation.\nSoftware dependency management.\nReproducible research.\nScientific software documentation.\nVersion control."
   },
   {
-    "objectID": "projects/genome-assembly/index.html#results",
-    "href": "projects/genome-assembly/index.html#results",
-    "title": "Reproducible Genome Assembly Workflow",
-    "section": "Results",
-    "text": "Results\nFurther methodological details, workflow diagrams and results will be added when available for public sharing."
+    "objectID": "projects/genome-assembly/index.html#project-availability",
+    "href": "projects/genome-assembly/index.html#project-availability",
+    "title": "Genome Assembly and Repeat Annotation Workflow",
+    "section": "Project availability",
+    "text": "Project availability\nThe workflow source code, configuration files, software environments, auxiliary scripts and execution instructions are publicly available on GitHub.\nThe full Master’s thesis, original sequencing data and unpublished scientific results are not included in this portfolio.\n\n View GitHub repository\n Read documentation\n Back to projects"
   },
   {
     "objectID": "cv.html",
