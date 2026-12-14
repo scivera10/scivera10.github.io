@@ -6,9 +6,10 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Computational analysis of repetitive elements and comparative genomics in plant genomes.">
+<meta name="author" content="Sergio Civera Arroyo">
+<meta name="description" content="A bioinformatics pipeline for transposable element annotation, comparative analysis and genomic visualisation using EDTA, Bash and R.">
 
-<title>Transposable Element Annotation and Comparative Genomics – Sergio Civera Arroyo</title>
+<title>Transposable Element Annotation and Analysis – Sergio Civera Arroyo</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -79,6 +80,9 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script src="../../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 <link rel="stylesheet" href="../../styles.css">
@@ -327,14 +331,32 @@ ul.task-list li input[type="checkbox"] {
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
+    <h2 id="toc-title">Contents</h2>
    
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#scientific-background" id="toc-scientific-background" class="nav-link" data-scroll-target="#scientific-background">Scientific background</a></li>
   <li><a href="#objectives" id="toc-objectives" class="nav-link" data-scroll-target="#objectives">Objectives</a></li>
+  <li><a href="#workflow-architecture" id="toc-workflow-architecture" class="nav-link" data-scroll-target="#workflow-architecture">Workflow architecture</a>
+  <ul class="collapse">
+  <li><a href="#genome-preprocessing" id="toc-genome-preprocessing" class="nav-link" data-scroll-target="#genome-preprocessing">1. Genome preprocessing</a></li>
+  <li><a href="#transposable-element-annotation" id="toc-transposable-element-annotation" class="nav-link" data-scroll-target="#transposable-element-annotation">2. Transposable element annotation</a></li>
+  <li><a href="#annotation-integration" id="toc-annotation-integration" class="nav-link" data-scroll-target="#annotation-integration">3. Annotation integration</a></li>
+  <li><a href="#statistical-analysis-and-visualisation" id="toc-statistical-analysis-and-visualisation" class="nav-link" data-scroll-target="#statistical-analysis-and-visualisation">4. Statistical analysis and visualisation</a></li>
+  </ul></li>
+  <li><a href="#computational-analyses" id="toc-computational-analyses" class="nav-link" data-scroll-target="#computational-analyses">Computational analyses</a>
+  <ul class="collapse">
+  <li><a href="#transposable-element-composition" id="toc-transposable-element-composition" class="nav-link" data-scroll-target="#transposable-element-composition">Transposable element composition</a></li>
+  <li><a href="#ltr-retrotransposon-analysis" id="toc-ltr-retrotransposon-analysis" class="nav-link" data-scroll-target="#ltr-retrotransposon-analysis">LTR retrotransposon analysis</a></li>
+  <li><a href="#dna-transposon-analysis" id="toc-dna-transposon-analysis" class="nav-link" data-scroll-target="#dna-transposon-analysis">DNA transposon analysis</a></li>
+  <li><a href="#genome-wide-distribution" id="toc-genome-wide-distribution" class="nav-link" data-scroll-target="#genome-wide-distribution">Genome-wide distribution</a></li>
+  </ul></li>
   <li><a href="#technologies" id="toc-technologies" class="nav-link" data-scroll-target="#technologies">Technologies</a></li>
-  <li><a href="#computational-approaches" id="toc-computational-approaches" class="nav-link" data-scroll-target="#computational-approaches">Computational approaches</a></li>
-  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
+  <li><a href="#r-packages" id="toc-r-packages" class="nav-link" data-scroll-target="#r-packages">R packages</a></li>
+  <li><a href="#repository-structure" id="toc-repository-structure" class="nav-link" data-scroll-target="#repository-structure">Repository structure</a></li>
+  <li><a href="#computational-reproducibility" id="toc-computational-reproducibility" class="nav-link" data-scroll-target="#computational-reproducibility">Computational reproducibility</a></li>
+  <li><a href="#technical-skills" id="toc-technical-skills" class="nav-link" data-scroll-target="#technical-skills">Technical skills</a></li>
+  <li><a href="#project-availability" id="toc-project-availability" class="nav-link" data-scroll-target="#project-availability">Project availability</a></li>
   </ul>
 </nav>
     </div>
@@ -344,24 +366,33 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Transposable Element Annotation and Comparative Genomics</h1>
+<h1 class="title">Transposable Element Annotation and Analysis</h1>
+<p class="subtitle lead">Computational Genomics Research Project</p>
   <div class="quarto-categories">
-    <div class="quarto-category">Genomics</div>
+    <div class="quarto-category">Bioinformatics</div>
+    <div class="quarto-category">Computational Genomics</div>
     <div class="quarto-category">Transposable Elements</div>
-    <div class="quarto-category">Comparative Genomics</div>
     <div class="quarto-category">R</div>
+    <div class="quarto-category">Bash</div>
+    <div class="quarto-category">Data Visualisation</div>
   </div>
   </div>
 
 <div>
   <div class="description">
-    Computational analysis of repetitive elements and comparative genomics in plant genomes.
+    A bioinformatics pipeline for transposable element annotation, comparative analysis and genomic visualisation using EDTA, Bash and R.
   </div>
 </div>
 
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Sergio Civera Arroyo </p>
+          </div>
+  </div>
     
   
     
@@ -372,38 +403,283 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p><a href="https://github.com/scivera10/EDTA-analysis" class="btn btn-primary"><i class="bi bi-github"></i> Source code on GitHub</a></p>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>This project is based on my research experience at the AGR-114 Research Group at the University of Córdoba.</p>
-<p>The research involved computational analysis of transposable elements, genome annotation and comparative genomics.</p>
+<p>This project focuses on the annotation and computational analysis of transposable elements (TEs) in plant genomes.</p>
+<p>The workflow combines Bash scripting, EDTA and R Markdown to automate transposable element annotation and facilitate the subsequent analysis of repeat composition, genomic distribution and evolutionary dynamics.</p>
+<p>The pipeline was developed for the analysis of genomes from the genus <em>Castanea</em> during my research experience at the University of Córdoba.</p>
+</section>
+<section id="scientific-background" class="level2">
+<h2 class="anchored" data-anchor-id="scientific-background">Scientific background</h2>
+<p>Transposable elements are repetitive DNA sequences that contribute to genome organisation, evolution, structural variation and genetic diversity.</p>
+<p>Their identification and characterisation are important for understanding genome architecture and evolutionary processes.</p>
+<p>This project integrates genome annotation and statistical analysis within a structured computational workflow.</p>
 </section>
 <section id="objectives" class="level2">
 <h2 class="anchored" data-anchor-id="objectives">Objectives</h2>
 <ul>
-<li>Annotate repetitive elements in genomic sequences.</li>
-<li>Analyse transposable element composition.</li>
-<li>Perform comparative genomic analyses.</li>
-<li>Automate data processing and visualisation.</li>
+<li>Automate transposable element annotation.</li>
+<li>Process genome assemblies at chromosome level.</li>
+<li>Integrate chromosome-specific annotations.</li>
+<li>Characterise transposable element composition.</li>
+<li>Investigate chromosomal distribution patterns.</li>
+<li>Estimate LTR retrotransposon insertion ages.</li>
+<li>Analyse relationships between repetitive elements and gene distribution.</li>
+<li>Generate reproducible scientific reports.</li>
 </ul>
+</section>
+<section id="workflow-architecture" class="level2">
+<h2 class="anchored" data-anchor-id="workflow-architecture">Workflow architecture</h2>
+<p>The workflow consists of four main computational stages.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TD
+
+    A["Genome FASTA"]
+    A --&gt; B["Chromosome splitting"]
+    B --&gt; C["EDTA annotation"]
+    C --&gt; D["Chromosome-specific GFF3 files"]
+    D --&gt; E["Genome-wide annotation"]
+    E --&gt; F["R Markdown analysis"]
+
+    G["Gene annotation GFF"] --&gt; F
+    A --&gt; F
+
+    F --&gt; H["TE composition"]
+    F --&gt; I["Chromosomal distribution"]
+    F --&gt; J["LTR insertion age"]
+    F --&gt; K["Gene proximity analysis"]
+    F --&gt; L["TE and gene density"]
+
+    H --&gt; M["Scientific figures and report"]
+    I --&gt; M
+    J --&gt; M
+    K --&gt; M
+    L --&gt; M
+</pre>
+</div>
+<p></p><figcaption> Overview of the transposable element annotation and analysis workflow.</figcaption> </figure><p></p>
+</div>
+</div>
+</div>
+<section id="genome-preprocessing" class="level3">
+<h3 class="anchored" data-anchor-id="genome-preprocessing">1. Genome preprocessing</h3>
+<p>The genome assembly is divided into individual chromosome FASTA files using a Bash script.</p>
+<p>This stage prepares the input data for chromosome-level transposable element annotation.</p>
+<p><strong>Script:</strong> <code>split_fasta.sh</code></p>
+</section>
+<section id="transposable-element-annotation" class="level3">
+<h3 class="anchored" data-anchor-id="transposable-element-annotation">2. Transposable element annotation</h3>
+<p>EDTA v2.3 is executed sequentially across individual chromosomes.</p>
+<p>The workflow automates chromosome detection, annotation execution and log generation.</p>
+<p><strong>Script:</strong> <code>run_EDTA.sh</code></p>
+<p><strong>Tool:</strong> Extensive de novo TE Annotator (EDTA).</p>
+</section>
+<section id="annotation-integration" class="level3">
+<h3 class="anchored" data-anchor-id="annotation-integration">3. Annotation integration</h3>
+<p>Individual chromosome GFF3 annotations are merged into a single genome-wide annotation file.</p>
+<p>The integration script renumbers feature identifiers and parent attributes and includes a duplicate-ID check.</p>
+<p><strong>Script:</strong> <code>unify_TEanno_gff.sh</code></p>
+</section>
+<section id="statistical-analysis-and-visualisation" class="level3">
+<h3 class="anchored" data-anchor-id="statistical-analysis-and-visualisation">4. Statistical analysis and visualisation</h3>
+<p>The integrated annotation is analysed through a structured R Markdown document.</p>
+<p><strong>Document:</strong> <code>Analisis_EDTA_v4.Rmd</code></p>
+<p>The analysis combines genomic data processing, statistical methods and scientific visualisation.</p>
+</section>
+</section>
+<section id="computational-analyses" class="level2">
+<h2 class="anchored" data-anchor-id="computational-analyses">Computational analyses</h2>
+<section id="transposable-element-composition" class="level3">
+<h3 class="anchored" data-anchor-id="transposable-element-composition">Transposable element composition</h3>
+<ul>
+<li>Genome-wide repeat composition.</li>
+<li>Classification of transposable elements.</li>
+<li>Repeat masking statistics.</li>
+<li>Relative abundance of TE families.</li>
+</ul>
+</section>
+<section id="ltr-retrotransposon-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="ltr-retrotransposon-analysis">LTR retrotransposon analysis</h3>
+<ul>
+<li>Gypsy and Copia retrotransposons.</li>
+<li>Unclassified LTR retrotransposons.</li>
+<li>Chromosomal distribution.</li>
+<li>Insertion age estimation.</li>
+<li>Element size distribution.</li>
+<li>Distance to annotated genes.</li>
+</ul>
+</section>
+<section id="dna-transposon-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="dna-transposon-analysis">DNA transposon analysis</h3>
+<ul>
+<li>Terminal inverted repeat (TIR) families.</li>
+<li>Chromosomal distribution.</li>
+<li>Comparison of MITEs and autonomous elements.</li>
+</ul>
+</section>
+<section id="genome-wide-distribution" class="level3">
+<h3 class="anchored" data-anchor-id="genome-wide-distribution">Genome-wide distribution</h3>
+<ul>
+<li>Transposable element density.</li>
+<li>Gene density.</li>
+<li>Sliding-window analysis.</li>
+<li>Chromosomal distribution patterns.</li>
+<li>Spearman correlation analysis.</li>
+</ul>
+</section>
 </section>
 <section id="technologies" class="level2">
 <h2 class="anchored" data-anchor-id="technologies">Technologies</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Technology</th>
+<th>Application</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>EDTA v2.3</td>
+<td>Transposable element annotation</td>
+</tr>
+<tr class="even">
+<td>Bash</td>
+<td>Workflow automation</td>
+</tr>
+<tr class="odd">
+<td>AWK</td>
+<td>Text processing</td>
+</tr>
+<tr class="even">
+<td>R</td>
+<td>Statistical analysis</td>
+</tr>
+<tr class="odd">
+<td>R Markdown</td>
+<td>Reproducible reporting</td>
+</tr>
+<tr class="even">
+<td>Linux</td>
+<td>Computational environment</td>
+</tr>
+<tr class="odd">
+<td>Git</td>
+<td>Version control</td>
+</tr>
+<tr class="even">
+<td>GitHub</td>
+<td>Source code distribution</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="r-packages" class="level2">
+<h2 class="anchored" data-anchor-id="r-packages">R packages</h2>
+<p>The analytical workflow integrates several R and Bioconductor packages.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Package</th>
+<th>Application</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>data.table</td>
+<td>Efficient data processing</td>
+</tr>
+<tr class="even">
+<td>dplyr</td>
+<td>Data manipulation</td>
+</tr>
+<tr class="odd">
+<td>tidyr</td>
+<td>Data transformation</td>
+</tr>
+<tr class="even">
+<td>ggplot2</td>
+<td>Scientific visualisation</td>
+</tr>
+<tr class="odd">
+<td>GenomicRanges</td>
+<td>Genomic interval analysis</td>
+</tr>
+<tr class="even">
+<td>Biostrings</td>
+<td>Biological sequence processing</td>
+</tr>
+<tr class="odd">
+<td>rtracklayer</td>
+<td>Genomic annotation processing</td>
+</tr>
+<tr class="even">
+<td>karyoploteR</td>
+<td>Chromosome visualisation</td>
+</tr>
+<tr class="odd">
+<td>patchwork</td>
+<td>Figure composition</td>
+</tr>
+<tr class="even">
+<td>DT</td>
+<td>Interactive tables</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="repository-structure" class="level2">
+<h2 class="anchored" data-anchor-id="repository-structure">Repository structure</h2>
+<pre class="text"><code>EDTA-analysis/
+├── README.md
+├── split_fasta.sh
+├── run_EDTA.sh
+├── unify_TEanno_gff.sh
+└── Analisis_EDTA_v4.Rmd</code></pre>
+</section>
+<section id="computational-reproducibility" class="level2">
+<h2 class="anchored" data-anchor-id="computational-reproducibility">Computational reproducibility</h2>
+<p>The project incorporates reproducible research principles through:</p>
 <ul>
-<li>EDTA</li>
-<li>panEDTA</li>
-<li>RepeatModeler</li>
-<li>R</li>
-<li>R Markdown</li>
-<li>Linux</li>
+<li>Script-based data processing.</li>
+<li>Automated annotation procedures.</li>
+<li>Structured computational analyses.</li>
+<li>Documented software dependencies.</li>
+<li>R Markdown reporting.</li>
+<li>Reusable visualisation code.</li>
+<li>Version-controlled source code.</li>
+</ul>
+<p>The analytical workflow can be adapted to other chromosome-level genome assemblies by updating input paths and chromosome filtering parameters.</p>
+</section>
+<section id="technical-skills" class="level2">
+<h2 class="anchored" data-anchor-id="technical-skills">Technical skills</h2>
+<p>This project demonstrates experience in:</p>
+<ul>
+<li>Computational genomics.</li>
+<li>Transposable element annotation.</li>
+<li>Genome architecture analysis.</li>
+<li>Genomic interval manipulation.</li>
+<li>Statistical analysis with R.</li>
+<li>Bash scripting.</li>
+<li>Scientific data visualisation.</li>
+<li>Biological data interpretation.</li>
+<li>Reproducible research.</li>
+<li>Scientific software documentation.</li>
 </ul>
 </section>
-<section id="computational-approaches" class="level2">
-<h2 class="anchored" data-anchor-id="computational-approaches">Computational approaches</h2>
-<p>The research combined genome annotation tools with automated data processing, comparative analyses and scientific reporting.</p>
-</section>
-<section id="results" class="level2">
-<h2 class="anchored" data-anchor-id="results">Results</h2>
-<p>Research results will be included when they are available for public dissemination.</p>
+<section id="project-availability" class="level2">
+<h2 class="anchored" data-anchor-id="project-availability">Project availability</h2>
+<p>The source code, analytical scripts and workflow documentation are publicly available on GitHub.</p>
+<p>This portfolio presents the computational methodology without reproducing unpublished scientific results.</p>
+<hr>
+<p><a href="https://github.com/scivera10/EDTA-analysis" class="btn btn-primary"><i class="bi bi-github"></i> View GitHub repository</a></p>
+<p><a href="https://github.com/scivera10/EDTA-analysis#readme" class="btn btn-outline-primary"><i class="bi bi-book"></i> Read documentation</a></p>
+<p><a href="../../projects.html" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Back to projects</a></p>
 
 
 </section>

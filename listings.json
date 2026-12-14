@@ -2,6 +2,7 @@
   {
     "listing": "/projects.html",
     "items": [
+      "/projects/bioinformatics-python/index.html",
       "/projects/genome-assembly/index.html",
       "/projects/transposable-elements/index.html"
     ]

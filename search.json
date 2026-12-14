@@ -39,7 +39,7 @@
     "href": "projects.html",
     "title": "Projects",
     "section": "",
-    "text": "A collection of bioinformatics projects, computational analyses and reproducible research workflows.\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Title\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n\nGenome Assembly and Repeat Annotation Workflow\n\n\n\nBioinformatics\n\nGenomics\n\nGenome Assembly\n\nSnakemake\n\nWorkflow Development\n\nReproducible Research\n\n\n\nA modular and reproducible Snakemake workflow for genome assembly and repetitive element annotation using PacBio HiFi and Illumina Hi-C sequencing data.\n\n\n\n\n\n\n\n\n\nTransposable Element Annotation and Comparative Genomics\n\n\n\nGenomics\n\nTransposable Elements\n\nComparative Genomics\n\nR\n\n\n\nComputational analysis of repetitive elements and comparative genomics in plant genomes.\n\n\n\n\n\nNo matching items"
+    "text": "A collection of bioinformatics projects, computational analyses and reproducible research workflows.\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Title\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n\nBioinformatics Tools in Python\n\n\n\nBioinformatics\n\nPython\n\nBiopython\n\nSoftware Development\n\nSequence Analysis\n\nAutomated Testing\n\n\n\nA modular collection of Python tools for biological sequence analysis, NCBI sequence retrieval, BLAST automation and sequence quality assessment.\n\n\n\n\n\n\n\n\n\nGenome Assembly and Repeat Annotation Workflow\n\n\n\nBioinformatics\n\nGenomics\n\nGenome Assembly\n\nSnakemake\n\nWorkflow Development\n\nReproducible Research\n\n\n\nA modular and reproducible Snakemake workflow for genome assembly and repetitive element annotation using PacBio HiFi and Illumina Hi-C sequencing data.\n\n\n\n\n\n\n\n\n\nTransposable Element Annotation and Analysis\n\n\n\nBioinformatics\n\nComputational Genomics\n\nTransposable Elements\n\nR\n\nBash\n\nData Visualisation\n\n\n\nA bioinformatics pipeline for transposable element annotation, comparative analysis and genomic visualisation using EDTA, Bash and R.\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "projects/genome-assembly/index.html",
@@ -112,6 +112,27 @@
     "text": "Project availability\nThe workflow source code, configuration files, software environments, auxiliary scripts and execution instructions are publicly available on GitHub.\nThe full Master’s thesis, original sequencing data and unpublished scientific results are not included in this portfolio.\n\n View GitHub repository\n Read documentation\n Back to projects"
   },
   {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Sergio Civera Arroyo",
+    "section": "",
+    "text": "I am a biologist with an MSc in Bioinformatics, interested in computational biology, omics data analysis and reproducible research."
+  },
+  {
+    "objectID": "index.html#about-me",
+    "href": "index.html#about-me",
+    "title": "Sergio Civera Arroyo",
+    "section": "",
+    "text": "I am a biologist with an MSc in Bioinformatics, interested in computational biology, omics data analysis and reproducible research."
+  },
+  {
+    "objectID": "index.html#research-interests",
+    "href": "index.html#research-interests",
+    "title": "Sergio Civera Arroyo",
+    "section": "Research interests",
+    "text": "Research interests\n\nBioinformatics and computational biology\nComputational genomics\nOmics data analysis\nBiological data science\nReproducible workflows\nOpen science"
+  },
+  {
     "objectID": "cv.html",
     "href": "cv.html",
     "title": "Sergio Civera Arroyo",
@@ -168,67 +189,172 @@
     "text": "Languages\n\nSpanish\nEnglish — B1 (currently preparing for B2)"
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Sergio Civera Arroyo",
+    "objectID": "projects/bioinformatics-python/index.html",
+    "href": "projects/bioinformatics-python/index.html",
+    "title": "Bioinformatics Tools in Python",
     "section": "",
-    "text": "I am a biologist with an MSc in Bioinformatics, interested in computational biology, omics data analysis and reproducible research."
+    "text": "Source code on GitHub"
   },
   {
-    "objectID": "index.html#about-me",
-    "href": "index.html#about-me",
-    "title": "Sergio Civera Arroyo",
-    "section": "",
-    "text": "I am a biologist with an MSc in Bioinformatics, interested in computational biology, omics data analysis and reproducible research."
+    "objectID": "projects/bioinformatics-python/index.html#overview",
+    "href": "projects/bioinformatics-python/index.html#overview",
+    "title": "Bioinformatics Tools in Python",
+    "section": "Overview",
+    "text": "Overview\nBioinformatics Tools in Python is a collection of modular and reusable Python utilities designed to support common computational biology tasks.\nThe project focuses on biological sequence analysis, sequence retrieval, quality assessment and automation of bioinformatics tools.\nDevelopment emphasises code readability, modularity, documentation and automated testing."
   },
   {
-    "objectID": "index.html#research-interests",
-    "href": "index.html#research-interests",
-    "title": "Sergio Civera Arroyo",
-    "section": "Research interests",
-    "text": "Research interests\n\nBioinformatics and computational biology\nComputational genomics\nOmics data analysis\nBiological data science\nReproducible workflows\nOpen science"
+    "objectID": "projects/bioinformatics-python/index.html#objectives",
+    "href": "projects/bioinformatics-python/index.html#objectives",
+    "title": "Bioinformatics Tools in Python",
+    "section": "Objectives",
+    "text": "Objectives\n\nDevelop reusable bioinformatics utilities.\nAutomate biological sequence analysis.\nIntegrate Python with established bioinformatics tools.\nRetrieve biological data from public databases.\nImplement sequence quality assessment functions.\nApply software testing principles.\nImprove scientific software documentation."
+  },
+  {
+    "objectID": "projects/bioinformatics-python/index.html#project-architecture",
+    "href": "projects/bioinformatics-python/index.html#project-architecture",
+    "title": "Bioinformatics Tools in Python",
+    "section": "Project architecture",
+    "text": "Project architecture\nThe repository is organised into independent modules addressing different bioinformatics applications.\n\n\n\n\n\n\nflowchart LR\n\n    A[\"Bioinformatics Tools&lt;br/&gt;in Python\"]\n\n    A --&gt; B[\"BLAST Tools\"]\n    A --&gt; C[\"GC Analysis\"]\n    A --&gt; D[\"Sequence Download\"]\n    A --&gt; E[\"Sequence Quality\"]\n\n    B --&gt; B1[\"Database creation&lt;br/&gt;BLASTn&lt;br/&gt;BLASTp\"]\n\n    C --&gt; C1[\"Global GC content&lt;br/&gt;Window-based analysis\"]\n\n    D --&gt; D1[\"NCBI Entrez&lt;br/&gt;FASTA retrieval\"]\n\n    E --&gt; E1[\"Ambiguous bases&lt;br/&gt;Invalid characters&lt;br/&gt;Quality summary\"]\n\n    C1 --&gt; F[\"Unit testing\"]\n    D1 --&gt; F\n    E1 --&gt; F\n\n    classDef main fill:#252b36,color:#ffffff,stroke:#252b36\n    classDef module fill:#0f766e,color:#ffffff,stroke:#0f766e\n    classDef feature fill:#f1f5f9,color:#334155,stroke:#94a3b8\n    classDef testing fill:#dbeafe,color:#1e40af,stroke:#2563eb\n\n    class A main\n    class B,C,D,E module\n    class B1,C1,D1,E1 feature\n    class F testing\n\n\n Modular architecture of the Python bioinformatics toolkit."
+  },
+  {
+    "objectID": "projects/bioinformatics-python/index.html#available-modules",
+    "href": "projects/bioinformatics-python/index.html#available-modules",
+    "title": "Bioinformatics Tools in Python",
+    "section": "Available modules",
+    "text": "Available modules\n\n1. BLAST Tools\nUtilities for automating local sequence similarity searches using NCBI BLAST+.\nThe module uses Python’s subprocess library to interact with external bioinformatics applications.\nMain functionalities:\n\nCreation of local BLAST databases.\nNucleotide sequence similarity searches.\nProtein sequence similarity searches.\nCustomisable search parameters.\nConfigurable output formats.\nThread management.\n\nImplemented functions:\n\n\n\nFunction\nDescription\n\n\n\n\nrun_makeblastdb()\nCreate a local BLAST database\n\n\nrun_blastn()\nPerform nucleotide BLAST searches\n\n\nrun_blastp()\nPerform protein BLAST searches\n\n\n\nSource file: blast_py/blast_tools.py\nExplore BLAST Tools\n\n\n2. GC Analysis\nTools for calculating GC content in biological nucleotide sequences.\nThe module uses Biopython to perform nucleotide composition analysis.\nMain functionalities:\n\nGlobal GC content calculation.\nGC analysis across non-overlapping sequence windows.\nConfigurable window size.\nAutomated unit testing.\n\nImplemented functions:\n\n\n\n\n\n\n\nFunction\nDescription\n\n\n\n\ncalcular_gc()\nCalculate global GC content\n\n\ncalcular_gc_ventanas()\nCalculate GC content across sequence windows\n\n\n\nSource file: gc_analysis/calculate_gc.py\nExplore GC Analysis\n\n\n3. Sequence Download\nUtilities for retrieving nucleotide sequences from the National Center for Biotechnology Information (NCBI).\nThe module integrates Biopython’s Entrez interface with Python file management.\nMain functionalities:\n\nSequence retrieval using accession identifiers.\nAutomated FASTA file generation.\nOutput directory management.\nAutomated unit testing.\n\nImplemented function:\n\n\n\n\n\n\n\nFunction\nDescription\n\n\n\n\ndownload_sequence()\nRetrieve and save nucleotide sequences from NCBI\n\n\n\nSource file: sequence_download/download_sequences.py\nExplore Sequence Download\n\n\n4. Sequence Quality\nFunctions for evaluating basic nucleotide sequence quality and identifying potential sequence anomalies.\nMain functionalities:\n\nSequence length assessment.\nAmbiguous nucleotide counting.\nAmbiguous nucleotide percentage calculation.\nIUPAC ambiguity identification.\nInvalid character detection.\nSequence quality summaries.\n\nImplemented functions:\n\n\n\n\n\n\n\nFunction\nDescription\n\n\n\n\ncount_ambiguous_bases()\nCount ambiguous bases\n\n\ncalculate_ambiguous_percentage()\nCalculate ambiguous base percentage\n\n\ncount_iupac_ambiguous_bases()\nIdentify IUPAC ambiguous bases\n\n\nfind_invalid_bases()\nIdentify invalid sequence characters\n\n\ncalculate_iupac_ambiguous_percentage()\nCalculate IUPAC ambiguity percentage\n\n\nsummarize_sequence_quality()\nGenerate a sequence quality summary\n\n\n\nSource file: sequence_quality/sequence_quality.py\nExplore Sequence Quality"
+  },
+  {
+    "objectID": "projects/bioinformatics-python/index.html#software-testing",
+    "href": "projects/bioinformatics-python/index.html#software-testing",
+    "title": "Bioinformatics Tools in Python",
+    "section": "Software testing",
+    "text": "Software testing\nAutomated unit tests are implemented using Python’s built-in unittest framework.\nThe repository includes tests for:\n\nGC content calculation.\nSequence retrieval.\nSequence quality assessment.\n\nTesting supports function validation, maintainability and the identification of unexpected behaviour."
+  },
+  {
+    "objectID": "projects/bioinformatics-python/index.html#repository-structure",
+    "href": "projects/bioinformatics-python/index.html#repository-structure",
+    "title": "Bioinformatics Tools in Python",
+    "section": "Repository structure",
+    "text": "Repository structure\nbioinformatics-tools-python/\n├── README.md\n├── pyproject.toml\n├── blast_py/\n│   ├── blast_tools.py\n│   └── data/\n├── gc_analysis/\n│   ├── README.md\n│   ├── calculate_gc.py\n│   └── test_calculate_gc.py\n├── sequence_download/\n│   ├── README.md\n│   ├── download_sequences.py\n│   └── test_download_sequences.py\n└── sequence_quality/\n    ├── README.md\n    ├── sequence_quality.py\n    └── test_sequence_quality.py"
+  },
+  {
+    "objectID": "projects/bioinformatics-python/index.html#technologies",
+    "href": "projects/bioinformatics-python/index.html#technologies",
+    "title": "Bioinformatics Tools in Python",
+    "section": "Technologies",
+    "text": "Technologies\n\n\n\nTechnology\nApplication\n\n\n\n\nPython\nScientific software development\n\n\nBiopython\nBiological sequence processing\n\n\nNCBI BLAST+\nSequence similarity searches\n\n\nNCBI Entrez\nBiological database access\n\n\nsubprocess\nExternal tool automation\n\n\npathlib\nFile and directory management\n\n\nunittest\nAutomated software testing\n\n\nGit\nVersion control\n\n\nGitHub\nSource code distribution"
+  },
+  {
+    "objectID": "projects/bioinformatics-python/index.html#software-development-principles",
+    "href": "projects/bioinformatics-python/index.html#software-development-principles",
+    "title": "Bioinformatics Tools in Python",
+    "section": "Software development principles",
+    "text": "Software development principles\nThe project is developed with an emphasis on:\n\nModular software architecture.\nReusable functions.\nCode readability.\nSeparation of responsibilities.\nAutomated testing.\nTechnical documentation.\nVersion control."
+  },
+  {
+    "objectID": "projects/bioinformatics-python/index.html#technical-skills",
+    "href": "projects/bioinformatics-python/index.html#technical-skills",
+    "title": "Bioinformatics Tools in Python",
+    "section": "Technical skills",
+    "text": "Technical skills\nThis project demonstrates experience in:\n\nPython programming.\nComputational biology.\nBiological sequence analysis.\nBioinformatics software development.\nDatabase access and sequence retrieval.\nExternal tool integration.\nScientific workflow automation.\nUnit testing.\nSoftware documentation.\nVersion control."
+  },
+  {
+    "objectID": "projects/bioinformatics-python/index.html#development-status",
+    "href": "projects/bioinformatics-python/index.html#development-status",
+    "title": "Bioinformatics Tools in Python",
+    "section": "Development status",
+    "text": "Development status\nThis project is under active development.\nAdditional bioinformatics utilities, analytical functions and automated tests will be incorporated progressively."
+  },
+  {
+    "objectID": "projects/bioinformatics-python/index.html#project-availability",
+    "href": "projects/bioinformatics-python/index.html#project-availability",
+    "title": "Bioinformatics Tools in Python",
+    "section": "Project availability",
+    "text": "Project availability\nThe source code, documentation and testing modules are publicly available on GitHub.\n\n View GitHub repository\n Read documentation\n Back to projects"
   },
   {
     "objectID": "projects/transposable-elements/index.html",
     "href": "projects/transposable-elements/index.html",
-    "title": "Transposable Element Annotation and Comparative Genomics",
+    "title": "Transposable Element Annotation and Analysis",
     "section": "",
-    "text": "This project is based on my research experience at the AGR-114 Research Group at the University of Córdoba.\nThe research involved computational analysis of transposable elements, genome annotation and comparative genomics."
+    "text": "Source code on GitHub"
   },
   {
     "objectID": "projects/transposable-elements/index.html#overview",
     "href": "projects/transposable-elements/index.html#overview",
-    "title": "Transposable Element Annotation and Comparative Genomics",
-    "section": "",
-    "text": "This project is based on my research experience at the AGR-114 Research Group at the University of Córdoba.\nThe research involved computational analysis of transposable elements, genome annotation and comparative genomics."
+    "title": "Transposable Element Annotation and Analysis",
+    "section": "Overview",
+    "text": "Overview\nThis project focuses on the annotation and computational analysis of transposable elements (TEs) in plant genomes.\nThe workflow combines Bash scripting, EDTA and R Markdown to automate transposable element annotation and facilitate the subsequent analysis of repeat composition, genomic distribution and evolutionary dynamics.\nThe pipeline was developed for the analysis of genomes from the genus Castanea during my research experience at the University of Córdoba."
+  },
+  {
+    "objectID": "projects/transposable-elements/index.html#scientific-background",
+    "href": "projects/transposable-elements/index.html#scientific-background",
+    "title": "Transposable Element Annotation and Analysis",
+    "section": "Scientific background",
+    "text": "Scientific background\nTransposable elements are repetitive DNA sequences that contribute to genome organisation, evolution, structural variation and genetic diversity.\nTheir identification and characterisation are important for understanding genome architecture and evolutionary processes.\nThis project integrates genome annotation and statistical analysis within a structured computational workflow."
   },
   {
     "objectID": "projects/transposable-elements/index.html#objectives",
     "href": "projects/transposable-elements/index.html#objectives",
-    "title": "Transposable Element Annotation and Comparative Genomics",
+    "title": "Transposable Element Annotation and Analysis",
     "section": "Objectives",
-    "text": "Objectives\n\nAnnotate repetitive elements in genomic sequences.\nAnalyse transposable element composition.\nPerform comparative genomic analyses.\nAutomate data processing and visualisation."
+    "text": "Objectives\n\nAutomate transposable element annotation.\nProcess genome assemblies at chromosome level.\nIntegrate chromosome-specific annotations.\nCharacterise transposable element composition.\nInvestigate chromosomal distribution patterns.\nEstimate LTR retrotransposon insertion ages.\nAnalyse relationships between repetitive elements and gene distribution.\nGenerate reproducible scientific reports."
+  },
+  {
+    "objectID": "projects/transposable-elements/index.html#workflow-architecture",
+    "href": "projects/transposable-elements/index.html#workflow-architecture",
+    "title": "Transposable Element Annotation and Analysis",
+    "section": "Workflow architecture",
+    "text": "Workflow architecture\nThe workflow consists of four main computational stages.\n\n\n\n\n\n\nflowchart TD\n\n    A[\"Genome FASTA\"]\n    A --&gt; B[\"Chromosome splitting\"]\n    B --&gt; C[\"EDTA annotation\"]\n    C --&gt; D[\"Chromosome-specific GFF3 files\"]\n    D --&gt; E[\"Genome-wide annotation\"]\n    E --&gt; F[\"R Markdown analysis\"]\n\n    G[\"Gene annotation GFF\"] --&gt; F\n    A --&gt; F\n\n    F --&gt; H[\"TE composition\"]\n    F --&gt; I[\"Chromosomal distribution\"]\n    F --&gt; J[\"LTR insertion age\"]\n    F --&gt; K[\"Gene proximity analysis\"]\n    F --&gt; L[\"TE and gene density\"]\n\n    H --&gt; M[\"Scientific figures and report\"]\n    I --&gt; M\n    J --&gt; M\n    K --&gt; M\n    L --&gt; M\n\n\n Overview of the transposable element annotation and analysis workflow. \n\n\n\n\n1. Genome preprocessing\nThe genome assembly is divided into individual chromosome FASTA files using a Bash script.\nThis stage prepares the input data for chromosome-level transposable element annotation.\nScript: split_fasta.sh\n\n\n2. Transposable element annotation\nEDTA v2.3 is executed sequentially across individual chromosomes.\nThe workflow automates chromosome detection, annotation execution and log generation.\nScript: run_EDTA.sh\nTool: Extensive de novo TE Annotator (EDTA).\n\n\n3. Annotation integration\nIndividual chromosome GFF3 annotations are merged into a single genome-wide annotation file.\nThe integration script renumbers feature identifiers and parent attributes and includes a duplicate-ID check.\nScript: unify_TEanno_gff.sh\n\n\n4. Statistical analysis and visualisation\nThe integrated annotation is analysed through a structured R Markdown document.\nDocument: Analisis_EDTA_v4.Rmd\nThe analysis combines genomic data processing, statistical methods and scientific visualisation."
+  },
+  {
+    "objectID": "projects/transposable-elements/index.html#computational-analyses",
+    "href": "projects/transposable-elements/index.html#computational-analyses",
+    "title": "Transposable Element Annotation and Analysis",
+    "section": "Computational analyses",
+    "text": "Computational analyses\n\nTransposable element composition\n\nGenome-wide repeat composition.\nClassification of transposable elements.\nRepeat masking statistics.\nRelative abundance of TE families.\n\n\n\nLTR retrotransposon analysis\n\nGypsy and Copia retrotransposons.\nUnclassified LTR retrotransposons.\nChromosomal distribution.\nInsertion age estimation.\nElement size distribution.\nDistance to annotated genes.\n\n\n\nDNA transposon analysis\n\nTerminal inverted repeat (TIR) families.\nChromosomal distribution.\nComparison of MITEs and autonomous elements.\n\n\n\nGenome-wide distribution\n\nTransposable element density.\nGene density.\nSliding-window analysis.\nChromosomal distribution patterns.\nSpearman correlation analysis."
   },
   {
     "objectID": "projects/transposable-elements/index.html#technologies",
     "href": "projects/transposable-elements/index.html#technologies",
-    "title": "Transposable Element Annotation and Comparative Genomics",
+    "title": "Transposable Element Annotation and Analysis",
     "section": "Technologies",
-    "text": "Technologies\n\nEDTA\npanEDTA\nRepeatModeler\nR\nR Markdown\nLinux"
+    "text": "Technologies\n\n\n\nTechnology\nApplication\n\n\n\n\nEDTA v2.3\nTransposable element annotation\n\n\nBash\nWorkflow automation\n\n\nAWK\nText processing\n\n\nR\nStatistical analysis\n\n\nR Markdown\nReproducible reporting\n\n\nLinux\nComputational environment\n\n\nGit\nVersion control\n\n\nGitHub\nSource code distribution"
   },
   {
-    "objectID": "projects/transposable-elements/index.html#computational-approaches",
-    "href": "projects/transposable-elements/index.html#computational-approaches",
-    "title": "Transposable Element Annotation and Comparative Genomics",
-    "section": "Computational approaches",
-    "text": "Computational approaches\nThe research combined genome annotation tools with automated data processing, comparative analyses and scientific reporting."
+    "objectID": "projects/transposable-elements/index.html#r-packages",
+    "href": "projects/transposable-elements/index.html#r-packages",
+    "title": "Transposable Element Annotation and Analysis",
+    "section": "R packages",
+    "text": "R packages\nThe analytical workflow integrates several R and Bioconductor packages.\n\n\n\nPackage\nApplication\n\n\n\n\ndata.table\nEfficient data processing\n\n\ndplyr\nData manipulation\n\n\ntidyr\nData transformation\n\n\nggplot2\nScientific visualisation\n\n\nGenomicRanges\nGenomic interval analysis\n\n\nBiostrings\nBiological sequence processing\n\n\nrtracklayer\nGenomic annotation processing\n\n\nkaryoploteR\nChromosome visualisation\n\n\npatchwork\nFigure composition\n\n\nDT\nInteractive tables"
   },
   {
-    "objectID": "projects/transposable-elements/index.html#results",
-    "href": "projects/transposable-elements/index.html#results",
-    "title": "Transposable Element Annotation and Comparative Genomics",
-    "section": "Results",
-    "text": "Results\nResearch results will be included when they are available for public dissemination."
+    "objectID": "projects/transposable-elements/index.html#repository-structure",
+    "href": "projects/transposable-elements/index.html#repository-structure",
+    "title": "Transposable Element Annotation and Analysis",
+    "section": "Repository structure",
+    "text": "Repository structure\nEDTA-analysis/\n├── README.md\n├── split_fasta.sh\n├── run_EDTA.sh\n├── unify_TEanno_gff.sh\n└── Analisis_EDTA_v4.Rmd"
+  },
+  {
+    "objectID": "projects/transposable-elements/index.html#computational-reproducibility",
+    "href": "projects/transposable-elements/index.html#computational-reproducibility",
+    "title": "Transposable Element Annotation and Analysis",
+    "section": "Computational reproducibility",
+    "text": "Computational reproducibility\nThe project incorporates reproducible research principles through:\n\nScript-based data processing.\nAutomated annotation procedures.\nStructured computational analyses.\nDocumented software dependencies.\nR Markdown reporting.\nReusable visualisation code.\nVersion-controlled source code.\n\nThe analytical workflow can be adapted to other chromosome-level genome assemblies by updating input paths and chromosome filtering parameters."
+  },
+  {
+    "objectID": "projects/transposable-elements/index.html#technical-skills",
+    "href": "projects/transposable-elements/index.html#technical-skills",
+    "title": "Transposable Element Annotation and Analysis",
+    "section": "Technical skills",
+    "text": "Technical skills\nThis project demonstrates experience in:\n\nComputational genomics.\nTransposable element annotation.\nGenome architecture analysis.\nGenomic interval manipulation.\nStatistical analysis with R.\nBash scripting.\nScientific data visualisation.\nBiological data interpretation.\nReproducible research.\nScientific software documentation."
+  },
+  {
+    "objectID": "projects/transposable-elements/index.html#project-availability",
+    "href": "projects/transposable-elements/index.html#project-availability",
+    "title": "Transposable Element Annotation and Analysis",
+    "section": "Project availability",
+    "text": "Project availability\nThe source code, analytical scripts and workflow documentation are publicly available on GitHub.\nThis portfolio presents the computational methodology without reproducing unpublished scientific results.\n\n View GitHub repository\n Read documentation\n Back to projects"
   },
   {
     "objectID": "publications.html",
