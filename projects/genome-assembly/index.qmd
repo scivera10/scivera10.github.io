@@ -1,48 +1,310 @@
 
 ---
-title: "Reproducible Genome Assembly Workflow"
-description: "Development of a Snakemake workflow for genome assembly using PacBio HiFi and Hi-C sequencing data."
+title: "Genome Assembly and Repeat Annotation Workflow"
+subtitle: "Master's Thesis in Bioinformatics"
+description: "A modular and reproducible Snakemake workflow for genome assembly and repetitive element annotation using PacBio HiFi and Illumina Hi-C sequencing data."
+author: "Sergio Civera Arroyo"
 categories:
+  - Bioinformatics
   - Genomics
+  - Genome Assembly
   - Snakemake
   - Workflow Development
   - Reproducible Research
 toc: true
+toc-title: "Contents"
+toc-location: right
 ---
+
+[<i class="bi bi-github"></i> Source code on GitHub](https://github.com/scivera10/tfm_bioinformatics){.btn .btn-primary}
 
 ## Overview
 
 This project was developed as part of my Master's
 thesis in Bioinformatics at Universidad Internacional
-de Valencia (VIU).
+de Valencia (VIU) in 2026.
 
-The main objective was to design and implement a
-reproducible bioinformatics workflow for plant genome
-assembly using PacBio HiFi and Hi-C sequencing data.
+The project focuses on the design and implementation
+of a modular and reproducible bioinformatics workflow
+for plant genome assembly and repetitive element
+annotation using PacBio HiFi and Illumina Hi-C
+sequencing data.
+
+The workflow integrates multiple bioinformatics tools
+within a unified computational framework managed by
+Snakemake and Conda.
 
 ## Objectives
 
+- Design a modular bioinformatics workflow.
 - Automate genome assembly procedures.
-- Integrate long-read and Hi-C sequencing data.
-- Incorporate repetitive-element annotation.
-- Manage software dependencies using Conda.
-- Improve computational reproducibility.
+- Integrate PacBio HiFi and Illumina Hi-C sequencing data.
+- Estimate genome characteristics using k-mer analysis.
+- Evaluate genome assembly quality.
+- Reduce haplotypic redundancy.
+- Perform chromosome-scale scaffolding.
+- Identify and annotate repetitive elements.
+- Facilitate computational reproducibility.
+
+## Workflow architecture
+
+The workflow is organised into four main modules,
+covering preprocessing, genome assembly, chromosome
+scaffolding and repetitive element annotation.
+
+```{mermaid}
+%%| fig-width: 7
+%%| fig-cap: "Conceptual overview of the genome assembly and repeat annotation workflow."
+flowchart TD
+
+    A["PacBio HiFi reads"]
+    B["Illumina Hi-C reads"]
+
+    A --> C["HiFi quality control"]
+    A --> E["K-mer analysis"]
+    B --> D["Hi-C preprocessing"]
+
+    E --> F["Genome characterisation"]
+
+    C --> G["Genome assembly"]
+    D --> G
+
+    G --> H["Assembly quality assessment"]
+    G --> I["Haplotypic redundancy removal"]
+
+    I --> J["Hi-C mapping"]
+    D --> J
+
+    J --> K["Chromosome scaffolding"]
+
+    K --> L["Repetitive element annotation"]
+
+    L --> M["LTR retrotransposons"]
+    L --> N["Repetitive elements"]
+    L --> O["Microsatellites"]
+    L --> P["Tandem repeats"]
+```
+
+The diagram represents a simplified conceptual overview
+of the pipeline rather than the complete Snakemake
+dependency graph.
+
+### 1. Preprocessing and quality control
+
+This module focuses on sequencing data quality
+assessment, preprocessing and genome characterisation.
+
+Main tasks include:
+
+- Quality assessment of PacBio HiFi reads.
+- Filtering and trimming of Illumina Hi-C reads.
+- Sequence statistics.
+- K-mer counting and analysis.
+- Estimation of genome characteristics.
+
+**Bioinformatics tools:**
+
+| Tool | Purpose |
+|---|---|
+| NanoPlot | Long-read quality assessment |
+| fastp | Short-read filtering and trimming |
+| SeqKit | Sequence manipulation and statistics |
+| KMC | K-mer counting |
+| GenomeScope 2.0 | Genome characterisation |
+
+### 2. Genome assembly
+
+This module integrates long-read and Hi-C sequencing
+data to generate a primary genome assembly.
+
+Main tasks include:
+
+- Genome assembly in phased mode.
+- Assembly quality assessment.
+- Assessment of gene-space completeness.
+- Identification and removal of haplotypic redundancy.
+
+**Bioinformatics tools:**
+
+| Tool | Purpose |
+|---|---|
+| hifiasm | Genome assembly |
+| BUSCO | Assembly completeness assessment |
+| QUAST | Assembly quality assessment |
+| purge_dups | Haplotypic redundancy removal |
+
+### 3. Hi-C mapping and chromosome scaffolding
+
+This module uses Hi-C sequencing information to
+generate chromosome-scale scaffolds.
+
+The mapping procedure follows the Arima Genomics
+Hi-C mapping protocol.
+
+Main tasks include:
+
+- Hi-C read alignment.
+- Alignment processing and filtering.
+- Hi-C contact information processing.
+- Chromosome-scale scaffolding.
+
+**Bioinformatics tools:**
+
+| Tool | Purpose |
+|---|---|
+| Arima mapping pipeline | Hi-C mapping and processing |
+| YaHS | Chromosome-scale scaffolding |
+
+### 4. Repetitive element annotation
+
+The final module focuses on the identification and
+annotation of repetitive DNA sequences.
+
+Main tasks include:
+
+- Identification of LTR retrotransposons.
+- Classification of transposable elements.
+- Repetitive sequence annotation.
+- Microsatellite identification.
+- Tandem repeat identification.
+
+## Repository structure
+
+The source code is organised into independent modules,
+configuration files, software environments and
+auxiliary scripts.
+
+```text
+tfm_bioinformatics/
+├── Snakefile
+├── README.md
+├── config/
+│   └── config.yaml
+├── rules/
+│   ├── preprocessing.smk
+│   ├── assembly.smk
+│   ├── arima_yahs.smk
+│   └── repeat_annotation.smk
+├── envs/
+└── scripts/
+```
+
+### Workflow management
+
+The main Snakefile coordinates the different
+workflow modules and manages task dependencies.
+
+### Configuration
+
+A central YAML configuration file defines input
+files and software parameters.
+
+### Software environments
+
+Dedicated Conda environments specify the software
+dependencies and versions required by the workflow.
+
+### Auxiliary scripts
+
+Additional scripts support data processing and
+specific bioinformatics tasks.
+
+## Computational reproducibility
+
+Reproducibility is a central component of this project.
+
+The workflow incorporates:
+
+- Modular Snakemake rules.
+- Automated dependency management.
+- Dedicated Conda environments.
+- Explicit software versions.
+- Centralised configuration.
+- Automated task scheduling.
+- Structured output directories.
+- Execution logs.
+
+This architecture facilitates workflow maintenance,
+adaptation and computational reproducibility.
+
+## Workflow execution
+
+The workflow was developed and tested in a Google
+Colab environment using Snakemake and Conda.
+
+The repository provides instructions for configuring
+input data and executing the pipeline.
+
+### Dry run
+
+A dry run allows the workflow structure and task
+dependencies to be checked without executing the
+bioinformatics tools.
+
+```bash
+snakemake -n --use-conda
+```
+
+### Workflow execution
+
+The following command illustrates how the workflow
+can be executed using four CPU cores:
+
+```bash
+snakemake --use-conda --cores 4
+```
+
+Actual computational requirements depend on the
+sequencing data, genome characteristics and available
+hardware.
 
 ## Technologies
 
-- Snakemake
-- Conda
-- Linux
-- PacBio HiFi
-- Hi-C
+| Technology | Application |
+|---|---|
+| Snakemake | Workflow management and automation |
+| Conda | Software environment management |
+| Linux | Computational environment |
+| Bash | Command-line operations |
+| YAML | Workflow configuration |
+| Python | Auxiliary computational tasks |
+| Git | Version control |
+| GitHub | Source code distribution |
 
-## Methodology
+## Technical skills
 
-The workflow integrates genome assembly and repetitive
-element annotation within a reproducible computational
-framework.
+This project demonstrates experience in:
 
-## Results
+- Bioinformatics workflow development.
+- Computational genomics.
+- Next-generation sequencing data processing.
+- Long-read genome assembly.
+- Hi-C data integration.
+- Genome quality assessment.
+- Repetitive element annotation.
+- Computational automation.
+- Software dependency management.
+- Reproducible research.
+- Scientific software documentation.
+- Version control.
 
-Further methodological details, workflow diagrams and
-results will be added when available for public sharing.
+## Project availability
+
+The workflow source code, configuration files,
+software environments, auxiliary scripts and
+execution instructions are publicly available
+on GitHub.
+
+The full Master's thesis, original sequencing data
+and unpublished scientific results are not included
+in this portfolio.
+
+---
+
+
+[<i class="bi bi-github"></i> View GitHub repository](https://github.com/scivera10/tfm_bioinformatics){.btn .btn-primary}
+
+[<i class="bi bi-book"></i> Read documentation](https://github.com/scivera10/tfm_bioinformatics#readme){.btn .btn-outline-primary}
+
+[<i class="bi bi-arrow-left"></i> Back to projects](../../projects.qmd){.btn .btn-outline-secondary}
+
