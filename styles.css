@@ -148,3 +148,19 @@ main a {
         font-size: 1.5rem;
     }
 }
+
+/* Homepage profile */
+
+.quarto-about-trestles h1.title {
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.quarto-about-trestles .subtitle {
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.quarto-about-trestles .about-image {
+    border: 2px solid var(--border-color);
+}
