@@ -8,10 +8,10 @@ listing:
   contents: "projects/*/index.qmd"
   type: grid
   grid-columns: 2
-  categories: true
+  categories: false
   filter-ui: true
   sort-ui: true
-  fields: [title, description, categories]
+  fields: [title, description]
 ---
 
 A collection of bioinformatics projects, computational
