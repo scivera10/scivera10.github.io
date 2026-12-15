@@ -90,9 +90,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-title','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-title','listing-description',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
       
-      searchColumns: ["listing-title","listing-author","listing-image","listing-description","listing-categories"],
+      searchColumns: ["listing-title","listing-author","listing-image","listing-description"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -137,7 +137,7 @@ window.Quarto = {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -378,8 +378,7 @@ window.Quarto = {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(3)</span></div><div class="category" data-category="QXV0b21hdGVkJTIwVGVzdGluZw==">Automated Testing <span class="quarto-category-count">(1)</span></div><div class="category" data-category="QmFzaA==">Bash <span class="quarto-category-count">(1)</span></div><div class="category" data-category="QmlvaW5mb3JtYXRpY3M=">Bioinformatics <span class="quarto-category-count">(3)</span></div><div class="category" data-category="QmlvcHl0aG9u">Biopython <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Q29tcHV0YXRpb25hbCUyMEdlbm9taWNz">Computational Genomics <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RGF0YSUyMFZpc3VhbGlzYXRpb24=">Data Visualisation <span class="quarto-category-count">(1)</span></div><div class="category" data-category="R2Vub21lJTIwQXNzZW1ibHk=">Genome Assembly <span class="quarto-category-count">(1)</span></div><div class="category" data-category="R2Vub21pY3M=">Genomics <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UHl0aG9u">Python <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Ug==">R <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UmVwcm9kdWNpYmxlJTIwUmVzZWFyY2g=">Reproducible Research <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U2VxdWVuY2UlMjBBbmFseXNpcw==">Sequence Analysis <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U25ha2VtYWtl">Snakemake <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U29mdHdhcmUlMjBEZXZlbG9wbWVudA==">Software Development <span class="quarto-category-count">(1)</span></div><div class="category" data-category="VHJhbnNwb3NhYmxlJTIwRWxlbWVudHM=">Transposable Elements <span class="quarto-category-count">(1)</span></div><div class="category" data-category="V29ya2Zsb3clMjBEZXZlbG9wbWVudA==">Workflow Development <span class="quarto-category-count">(1)</span></div></div></div>
+    
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
@@ -427,28 +426,13 @@ window.Quarto = {
     </div>
 </div>
 <div class="list grid quarto-listing-cols-2">
-<div class="g-col-1" data-index="0" data-categories="QmlvaW5mb3JtYXRpY3MlMkNQeXRob24lMkNCaW9weXRob24lMkNTb2Z0d2FyZSUyMERldmVsb3BtZW50JTJDU2VxdWVuY2UlMjBBbmFseXNpcyUyQ0F1dG9tYXRlZCUyMFRlc3Rpbmc=" data-listing-file-modified-sort="1797271522860" data-listing-reading-time-sort="4" data-listing-word-count-sort="763">
+<div class="g-col-1" data-index="0" data-categories="QmlvaW5mb3JtYXRpY3MlMkNQeXRob24lMkNCaW9weXRob24lMkNTb2Z0d2FyZSUyMERldmVsb3BtZW50JTJDU2VxdWVuY2UlMjBBbmFseXNpcyUyQ0F1dG9tYXRlZCUyMFRlc3Rpbmc=" data-listing-file-modified-sort="1797334469748" data-listing-reading-time-sort="4" data-listing-word-count-sort="763">
 <a href="./projects/bioinformatics-python/index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
 Bioinformatics Tools in Python
 </h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('QmlvaW5mb3JtYXRpY3M='); return false;">Bioinformatics</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('UHl0aG9u'); return false;">Python</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('QmlvcHl0aG9u'); return false;">Biopython</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('U29mdHdhcmUlMjBEZXZlbG9wbWVudA=='); return false;">Software Development</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('U2VxdWVuY2UlMjBBbmFseXNpcw=='); return false;">Sequence Analysis</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('QXV0b21hdGVkJTIwVGVzdGluZw=='); return false;">Automated Testing</div>
-
-</div>
 <div class="card-text listing-description">
 <p>A modular collection of Python tools for biological sequence analysis, NCBI sequence retrieval, BLAST automation and sequence quality assessment.</p>
 </div>
@@ -462,21 +446,6 @@ Bioinformatics Tools in Python
 <h5 class="no-anchor card-title listing-title">
 Genome Assembly and Repeat Annotation Workflow
 </h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('QmlvaW5mb3JtYXRpY3M='); return false;">Bioinformatics</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('R2Vub21pY3M='); return false;">Genomics</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('R2Vub21lJTIwQXNzZW1ibHk='); return false;">Genome Assembly</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('U25ha2VtYWtl'); return false;">Snakemake</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('V29ya2Zsb3clMjBEZXZlbG9wbWVudA=='); return false;">Workflow Development</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('UmVwcm9kdWNpYmxlJTIwUmVzZWFyY2g='); return false;">Reproducible Research</div>
-
-</div>
 <div class="card-text listing-description">
 <p>A modular and reproducible Snakemake workflow for genome assembly and repetitive element annotation using PacBio HiFi and Illumina Hi-C sequencing data.</p>
 </div>
@@ -490,21 +459,6 @@ Genome Assembly and Repeat Annotation Workflow
 <h5 class="no-anchor card-title listing-title">
 Transposable Element Annotation and Analysis
 </h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('QmlvaW5mb3JtYXRpY3M='); return false;">Bioinformatics</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Q29tcHV0YXRpb25hbCUyMEdlbm9taWNz'); return false;">Computational Genomics</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('VHJhbnNwb3NhYmxlJTIwRWxlbWVudHM='); return false;">Transposable Elements</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('QmFzaA=='); return false;">Bash</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('RGF0YSUyMFZpc3VhbGlzYXRpb24='); return false;">Data Visualisation</div>
-
-</div>
 <div class="card-text listing-description">
 <p>A bioinformatics pipeline for transposable element annotation, comparative analysis and genomic visualisation using EDTA, Bash and R.</p>
 </div>
